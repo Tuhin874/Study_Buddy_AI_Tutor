@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en" data-style="pro" data-theme="dark">
 <head>
@@ -10,7 +11,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="{% static 'Learning/style.css' %}">
+  <!-- <link rel="stylesheet" href="style.css"> -->
 </head>
 <body>
   <!-- GPU-Composited Mario Background Layer -->
@@ -22,7 +24,8 @@
     <div class="pipe"></div>
     <div class="ground"></div>
   </div>
-    <div class="app-shell">
+
+  <div class="app-shell">
     <!-- Sidebar: Learning Preferences -->
     <aside class="sidebar" id="sidebar">
       <h2>Learning Preferences</h2>
@@ -75,7 +78,8 @@
         </select>
       </div>
     </aside>
-        <!-- Main Content -->
+
+    <!-- Main Content -->
     <main class="main">
       <header class="topbar">
         <div class="brand">
@@ -96,12 +100,14 @@
           </button>
         </div>
       </header>
-            <!-- Tabs -->
+
+      <!-- Tabs -->
       <nav class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="ask" role="tab">Ask a Question</button>
         <button class="tab-btn" data-tab="quiz" role="tab">Take a Quiz</button>
       </nav>
-            <!-- Tab 1: Ask a Question -->
+
+      <!-- Tab 1: Ask a Question -->
       <section class="panel active" id="panel-ask">
         <div class="card">
           <h3>Ask Your Question</h3>
@@ -114,7 +120,8 @@
           <div class="output" id="answerOutput" hidden></div>
         </div>
       </section>
-            <!-- Tab 2: Take a Quiz -->
+
+      <!-- Tab 2: Take a Quiz -->
       <section class="panel" id="panel-quiz">
         <div class="card">
           <h3>Interactive Quiz</h3>
@@ -123,12 +130,14 @@
           <div id="quizOutput"></div>
         </div>
       </section>
-            <footer class="footer">
+
+      <footer class="footer">
         Powered by AI • Your Personal Learning Assistant
       </footer>
     </main>
   </div>
 
-  <script src="script.js"></script>
+  <!-- <script src="script.js"></script> -->
+  <script src="{% static 'Learning/script.js' %}"></script>
 </body>
 </html>
