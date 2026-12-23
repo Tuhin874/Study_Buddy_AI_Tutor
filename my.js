@@ -69,3 +69,57 @@ function getPreferences() {
     background: document.getElementById('background').value,
   };
 }
+/* =========================================
+   4. ASK A QUESTION (Replace with API call)
+   ========================================= */
+function addCopyButtons(container) {
+  container.querySelectorAll('pre').forEach((pre) => {
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', () => {
+      const code = pre.querySelector('code')?.innerText || pre.innerText;
+      navigator.clipboard.writeText(code);
+      btn.textContent = 'Copied!';
+      setTimeout(() => (btn.textContent = 'Copy'), 1500);
+    });
+    pre.appendChild(btn);
+  });
+}
+
+async function generateExplanation(question, prefs) {
+  // Replace this mock block with a fetch() to your backend or Gemini API
+  await new Promise((r) => setTimeout(r, 400));
+
+  return `
+    <p><strong>Tailored for:</strong> ${prefs.subject} • ${prefs.level} • ${prefs.style} (${prefs.language})</p>
+    <p>Here is a clear breakdown for <em>"${question}"</em>:</p>
+    <pre><code>def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))  # Output: 120</code></pre>
+    <p>Each recursive call multiplies <code>n</code> by <code>factorial(n - 1)</code> until it hits the base case (<code>0</code> or <code>1</code>).</p>
+  `;
+}
+
+async function handleAsk() {
+  const q = questionInput.value.trim();
+  if (!q) {
+    questionInput.focus();
+    return;
+  }
+  answerOutput.hidden = false;
+  answerOutput.innerHTML = '<p>Thinking...</p>';
+  const htmlResult = await generateExplanation(q, getPreferences());
+  answerOutput.innerHTML = htmlResult;
+  addCopyButtons(answerOutput);
+}
+
+askBtn.addEventListener('click', handleAsk);
+questionInput.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    handleAsk();
+  }
+});
