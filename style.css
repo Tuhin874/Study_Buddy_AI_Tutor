@@ -121,3 +121,152 @@ body {
   display: flex;
   min-height: 100vh;
 }
+/* =========================================
+   3. GPU-COMPOSITED MARIO BACKGROUND
+   ========================================= */
+.mario-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  transform: translateZ(0);
+}
+
+[data-style="mario"] .mario-bg {
+  display: block;
+}
+
+.cloud {
+  position: absolute;
+  width: 96px;
+  height: 32px;
+  background: #ffffff;
+  border-radius: 4px;
+  opacity: 0.9;
+  box-shadow:
+    24px -16px 0 0 #ffffff,
+    48px -16px 0 0 #ffffff,
+    -16px 0 0 0 #ffffff,
+    16px 0 0 0 #ffffff;
+  will-change: transform;
+  animation: drift linear infinite;
+}
+
+[data-theme="dark"] .cloud {
+  display: none;
+}
+
+.cloud-1 {
+  top: 10%;
+  left: -140px;
+  animation-duration: 38s;
+}
+
+.cloud-2 {
+  top: 24%;
+  left: -140px;
+  animation-duration: 52s;
+  animation-delay: -18s;
+  transform: scale(0.8);
+}
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(100vw + 260px), 0, 0); }
+}
+
+.stars {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #fff, transparent),
+    radial-gradient(2px 2px at 34% 12%, #fbd000, transparent),
+    radial-gradient(2px 2px at 62% 22%, #fff, transparent),
+    radial-gradient(2px 2px at 84% 15%, #fff, transparent),
+    radial-gradient(2px 2px at 22% 48%, #fbd000, transparent),
+    radial-gradient(2px 2px at 78% 42%, #fff, transparent),
+    radial-gradient(2px 2px at 50% 60%, #fff, transparent);
+  opacity: 0.85;
+  animation: twinkle 3.2s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+[data-theme="dark"] .stars {
+  display: block;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+.q-block {
+  position: absolute;
+  right: 6%;
+  top: 22%;
+  width: 48px;
+  height: 48px;
+  background: #fbd000;
+  border: 4px solid #78350f;
+  color: #78350f;
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  animation: bob 2.2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+.pipe {
+  position: absolute;
+  right: 12%;
+  bottom: 44px;
+  width: 56px;
+  height: 76px;
+  background: linear-gradient(90deg, #16a34a 0%, #4ade80 35%, #16a34a 70%, #14532d 100%);
+  border: 4px solid #0f172a;
+}
+
+.pipe::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -8px;
+  width: 64px;
+  height: 22px;
+  background: inherit;
+  border: 4px solid #0f172a;
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background-color: #c84c0c;
+  background-image:
+    linear-gradient(#00000044 2px, transparent 2px),
+    linear-gradient(90deg, #00000044 2px, transparent 2px);
+  background-size: 32px 22px;
+  border-top: 4px solid #43b047;
+}
+
+[data-theme="dark"] .ground {
+  background-color: #1e293b;
+  border-top-color: #475569;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .stars, .q-block { animation: none; }
+}
