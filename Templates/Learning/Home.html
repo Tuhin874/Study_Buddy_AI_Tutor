@@ -1,46 +1,19 @@
-
-{% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Django Test Page</title>
-
-    <!-- Connect CSS -->
-    <link rel="stylesheet" href="{% static 'Learning/style.css' %}">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Buddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{% static 'Learning/style.css' %}">
 </head>
-
 <body>
-
-    <div class="container">
-
-        <h1 id="heading">Django Connection Test</h1>
-
-        <p class="description">
-            Testing HTML, CSS, JavaScript and Django.
-        </p>
-
-        <div class="status-box">
-            <p>HTML Status: <span class="success">Working</span></p>
-
-            <p>CSS Status: <span id="cssStatus">Checking...</span></p>
-
-            <p>JavaScript Status: <span id="jsStatus">Checking...</span></p>
-
-            <p>Django Status: <span class="success">Connected</span></p>
-        </div>
-
-        <button id="testButton">Click Me!</button>
-
-        <h2 id="result">Waiting for button click...</h2>
-
-    </div>
-
-    <!-- Connect JavaScript -->
-    <script src="{% static 'Learning/script.js' %}"></script>
-
+    
+      <script src="{% static 'Learning/script.js' %}"></script>
 </body>
 </html>
