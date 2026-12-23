@@ -55,7 +55,7 @@ ROOT_URLCONF = 'Base.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'Templates'],  # Specify the templates directory for adding templates files. write by Tuhin 
+        'DIRS': [BASE_DIR / 'templates'],  # Specify the templates directory for adding templates files. write by Tuhin 
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -121,7 +121,7 @@ STATIC_URL = 'static/'
 #for adding static files. write by Tuhin
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
-STATICFILES_DIRS = [BASE_DIR / 'Static'] 
+STATICFILES_DIRS = [BASE_DIR / 'static'] 
 
 
 # Email
