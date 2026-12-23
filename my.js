@@ -41,3 +41,31 @@ modeToggle.addEventListener('click', () => {
   const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   applyTheme(next);
 });
+/* =========================================
+   2. MOBILE SIDEBAR & TABS
+   ========================================= */
+mobileToggle.addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+});
+
+tabButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    tabButtons.forEach((b) => b.classList.remove('active'));
+    panels.forEach((p) => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+  });
+});
+
+/* =========================================
+   3. READ SIDEBAR PREFERENCES
+   ========================================= */
+function getPreferences() {
+  return {
+    subject: document.getElementById('subject').value,
+    level: document.getElementById('level').value,
+    style: document.getElementById('style').value,
+    language: document.getElementById('language').value,
+    background: document.getElementById('background').value,
+  };
+}
