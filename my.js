@@ -142,3 +142,59 @@ function generateQuizQuestions(prefs) {
     },
   ];
 }
+quizBtn.addEventListener('click', () => {
+  const questions = generateQuizQuestions(getPreferences());
+  let score = 0;
+  let answered = 0;
+
+  quizOutput.innerHTML = '';
+
+  const summary = document.createElement('div');
+  summary.className = 'score-summary';
+
+  questions.forEach((item, idx) => {
+    const box = document.createElement('div');
+    box.className = 'quiz-item';
+    box.innerHTML = `<p><strong>Q${idx + 1}:</strong> ${item.q}</p>`;
+
+    const opts = document.createElement('div');
+    opts.className = 'quiz-options';
+
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback';
+
+    item.options.forEach((text, optIdx) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = text;
+
+      btn.addEventListener('click', () => {
+        if (box.dataset.done) return;
+        box.dataset.done = 'true';
+        answered++;
+
+        if (optIdx === item.answer) {
+          btn.classList.add('correct');
+          score++;
+          feedback.textContent = `✅ Correct! ${item.explanation}`;
+        } else {
+          btn.classList.add('wrong');
+          opts.children[item.answer].classList.add('correct');
+          feedback.textContent = `❌ Not quite. ${item.explanation}`;
+        }
+
+        if (answered === questions.length) {
+          summary.textContent = `Final Score: ${score} / ${questions.length}`;
+        }
+      });
+
+      opts.appendChild(btn);
+    });
+
+    box.appendChild(opts);
+    box.appendChild(feedback);
+    quizOutput.appendChild(box);
+  });
+
+  quizOutput.appendChild(summary);
+});
