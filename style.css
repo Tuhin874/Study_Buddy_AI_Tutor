@@ -1,0 +1,626 @@
+/* =========================================
+   1. CSS VARIABLES & THEMES (4 Combos)
+   ========================================= */
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-pixel: 'Press Start 2P', monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --sidebar-w: 280px;
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --transition-ui: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* --- PRO: DARK (Default) --- */
+[data-style="pro"][data-theme="dark"] {
+  --bg-main: #0e1117;
+  --bg-sidebar: #161b22;
+  --bg-surface: #1e2430;
+  --bg-input: #0e1117;
+  --border: #2d3545;
+  --text-primary: #f0f6fc;
+  --text-secondary: #8b949e;
+  --accent: #ff4b4b;
+  --accent-hover: #ff6b6b;
+  --accent-text: #ffffff;
+  --success: #2ea043;
+  --error: #f85149;
+  --code-bg: #0d1117;
+  --btn-shadow: none;
+}
+
+/* --- PRO: LIGHT --- */
+[data-style="pro"][data-theme="light"] {
+  --bg-main: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-input: #f1f5f9;
+  --border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-text: #ffffff;
+  --success: #16a34a;
+  --error: #dc2626;
+  --code-bg: #1e293b;
+  --btn-shadow: none;
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+/* --- MARIO: DAY (LIGHT) --- */
+[data-style="mario"][data-theme="light"] {
+  --bg-main: #5c94fc;
+  --bg-sidebar: #fef3c7;
+  --bg-surface: #fffbeb;
+  --bg-input: #ffffff;
+  --border: #78350f;
+  --text-primary: #1c1917;
+  --text-secondary: #57534e;
+  --accent: #e52521;
+  --accent-hover: #f83b37;
+  --accent-text: #ffffff;
+  --success: #43b047;
+  --error: #e52521;
+  --code-bg: #1e1e2e;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --btn-shadow: 0 4px 0 #78350f;
+  --shadow-card: 0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* --- MARIO: NIGHT (DARK) --- */
+[data-style="mario"][data-theme="dark"] {
+  --bg-main: #0f0f23;
+  --bg-sidebar: #1b1b3a;
+  --bg-surface: #25254d;
+  --bg-input: #12122b;
+  --border: #fbd000;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --accent: #fbd000;
+  --accent-hover: #ffe047;
+  --accent-text: #1c1917;
+  --success: #4ade80;
+  --error: #f87171;
+  --code-bg: #0b0b18;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --btn-shadow: 0 4px 0 #927700;
+  --shadow-card: 0 6px 0 rgba(0, 0, 0, 0.45);
+}
+/* =========================================
+   2. BASE RESET & LAYOUT
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: var(--transition-ui);
+}
+
+[data-style="mario"] body {
+  font-family: var(--font-mono);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+}
+/* =========================================
+   3. GPU-COMPOSITED MARIO BACKGROUND
+   ========================================= */
+.mario-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  transform: translateZ(0);
+}
+
+[data-style="mario"] .mario-bg {
+  display: block;
+}
+
+.cloud {
+  position: absolute;
+  width: 96px;
+  height: 32px;
+  background: #ffffff;
+  border-radius: 4px;
+  opacity: 0.9;
+  box-shadow:
+    24px -16px 0 0 #ffffff,
+    48px -16px 0 0 #ffffff,
+    -16px 0 0 0 #ffffff,
+    16px 0 0 0 #ffffff;
+  will-change: transform;
+  animation: drift linear infinite;
+}
+
+[data-theme="dark"] .cloud {
+  display: none;
+}
+
+.cloud-1 {
+  top: 10%;
+  left: -140px;
+  animation-duration: 38s;
+}
+
+.cloud-2 {
+  top: 24%;
+  left: -140px;
+  animation-duration: 52s;
+  animation-delay: -18s;
+  transform: scale(0.8);
+}
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(100vw + 260px), 0, 0); }
+}
+
+.stars {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #fff, transparent),
+    radial-gradient(2px 2px at 34% 12%, #fbd000, transparent),
+    radial-gradient(2px 2px at 62% 22%, #fff, transparent),
+    radial-gradient(2px 2px at 84% 15%, #fff, transparent),
+    radial-gradient(2px 2px at 22% 48%, #fbd000, transparent),
+    radial-gradient(2px 2px at 78% 42%, #fff, transparent),
+    radial-gradient(2px 2px at 50% 60%, #fff, transparent);
+  opacity: 0.85;
+  animation: twinkle 3.2s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+[data-theme="dark"] .stars {
+  display: block;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+.q-block {
+  position: absolute;
+  right: 6%;
+  top: 22%;
+  width: 48px;
+  height: 48px;
+  background: #fbd000;
+  border: 4px solid #78350f;
+  color: #78350f;
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  animation: bob 2.2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+.pipe {
+  position: absolute;
+  right: 12%;
+  bottom: 44px;
+  width: 56px;
+  height: 76px;
+  background: linear-gradient(90deg, #16a34a 0%, #4ade80 35%, #16a34a 70%, #14532d 100%);
+  border: 4px solid #0f172a;
+}
+
+.pipe::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -8px;
+  width: 64px;
+  height: 22px;
+  background: inherit;
+  border: 4px solid #0f172a;
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background-color: #c84c0c;
+  background-image:
+    linear-gradient(#00000044 2px, transparent 2px),
+    linear-gradient(90deg, #00000044 2px, transparent 2px);
+  background-size: 32px 22px;
+  border-top: 4px solid #43b047;
+}
+
+[data-theme="dark"] .ground {
+  background-color: #1e293b;
+  border-top-color: #475569;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .stars, .q-block { animation: none; }
+}
+/* =========================================
+   4. SIDEBAR (LEARNING PREFERENCES)
+   ========================================= */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg-sidebar);
+  border-right: 2px solid var(--border);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.sidebar h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+[data-style="mario"] .sidebar h2 {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.mobile-toggle {
+  display: none;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-weight: 600;
+}
+/* =========================================
+   5. MAIN CONTENT & TOP CONTROLS
+   ========================================= */
+.main {
+  flex: 1;
+  padding: 28px 36px 80px;
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+[data-style="mario"] .brand h1 {
+  font-family: var(--font-pixel);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pill-group {
+  display: inline-flex;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.pill-btn {
+  padding: 7px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill-btn.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+#modeToggle {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+/* =========================================
+   6. TABS, CARDS & FORMS
+   ========================================= */
+.tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.tab-btn {
+  padding: 10px 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+
+[data-style="mario"] .tab-btn {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+[data-style="mario"] .card h3 {
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  margin-bottom: 14px;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  padding: 11px 20px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+  transform: translate3d(0, 0, 0);
+}
+
+[data-style="mario"] .btn-primary {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-primary:active {
+  transform: translate3d(0, 2px, 0);
+}
+/* Output Area & Code Blocks */
+.output {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 2px dashed var(--border);
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+.output pre {
+  position: relative;
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  margin: 12px 0;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  border: 2px solid var(--border);
+}
+
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #f8fafc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Quiz Styles */
+.quiz-item {
+  margin-top: 18px;
+  padding: 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+}
+
+.quiz-options {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.quiz-opt {
+  text-align: left;
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.quiz-opt.correct {
+  border-color: var(--success);
+  background: rgba(67, 176, 71, 0.2);
+}
+
+.quiz-opt.wrong {
+  border-color: var(--error);
+  background: rgba(229, 37, 33, 0.2);
+}
+
+.feedback {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.score-summary {
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.footer {
+  margin-top: 26px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Mobile Responsive */
+@media (max-width: 820px) {
+  .mobile-toggle { display: inline-block; }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    transform: translate3d(-100%, 0, 0);
+  }
+  .sidebar.open {
+    transform: translate3d(0, 0, 0);
+  }
+  .main {
+    padding: 20px 18px 80px;
+  }
+}
