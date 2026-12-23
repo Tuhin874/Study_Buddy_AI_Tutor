@@ -93,3 +93,31 @@
   --btn-shadow: 0 4px 0 #927700;
   --shadow-card: 0 6px 0 rgba(0, 0, 0, 0.45);
 }
+/* =========================================
+   2. BASE RESET & LAYOUT
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: var(--transition-ui);
+}
+
+[data-style="mario"] body {
+  font-family: var(--font-mono);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+}
