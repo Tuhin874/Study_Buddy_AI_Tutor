@@ -123,3 +123,22 @@ questionInput.addEventListener('keydown', (e) => {
     handleAsk();
   }
 });
+/* =========================================
+   5. TAKE A QUIZ (Replace with API call)
+   ========================================= */
+function generateQuizQuestions(prefs) {
+  return [
+    {
+      q: `In ${prefs.subject}, what is the base case for a recursive factorial function?`,
+      options: ['n == 0 or n == 1', 'n == -1', 'n == 10', 'No base case needed'],
+      answer: 0,
+      explanation: 'Stopping at 0 or 1 prevents infinite recursion because 0! = 1 and 1! = 1.',
+    },
+    {
+      q: 'What is the time complexity of a standard iterative factorial loop for n?',
+      options: ['O(1)', 'O(log n)', 'O(n)', 'O(n^2)'],
+      answer: 2,
+      explanation: 'The loop runs once for every integer from 1 to n, making it linear time O(n).',
+    },
+  ];
+}
