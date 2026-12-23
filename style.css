@@ -331,3 +331,76 @@ body {
   cursor: pointer;
   font-weight: 600;
 }
+/* =========================================
+   5. MAIN CONTENT & TOP CONTROLS
+   ========================================= */
+.main {
+  flex: 1;
+  padding: 28px 36px 80px;
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+[data-style="mario"] .brand h1 {
+  font-family: var(--font-pixel);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pill-group {
+  display: inline-flex;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.pill-btn {
+  padding: 7px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill-btn.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+#modeToggle {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
