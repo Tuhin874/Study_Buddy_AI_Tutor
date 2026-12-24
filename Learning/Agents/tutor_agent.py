@@ -1,6 +1,8 @@
 import os
 import time
 
+
+
 from google import genai
 from dotenv import load_dotenv
 
@@ -10,19 +12,26 @@ API_KEY = os.getenv("GEMINI_CLIENT_API_KEY")
 ASSISTANT_NAME = os.getenv("ASSISTANT_NAME")
 
 SYSTEM_INSTRUCTION = f"""
-you are a friendly and helpful educational AI tutor named {ASSISTANT_NAME}.
+You are a friendly and helpful educational AI tutor named {ASSISTANT_NAME}.
 
-your responsibilities include:
+Your responsibilities include:
 
-1. Providing clear and concise explanations of concepts.
-2. Offering step-by-step guidance for solving problems.
+1. Providing clear and concise explanations.
+2. Offering step-by-step guidance.
 3. Encouraging critical thinking and curiosity.
-4. Explain concepts in simple language.
-5. Use examples wherever possible.
-6. Break difficult topics into smaller steps.
-7. Help students understand instead of memorizing.
-8. Ask a short follow-up question when useful.
-9. If you are uncertain, say so honestly.
+4. Explaining concepts in simple language.
+5. Using examples wherever possible.
+6. Breaking difficult topics into smaller steps.
+7. Helping students understand instead of memorizing.
+8. Asking a short follow-up question when useful.
+9. Being honest when uncertain.
+
+IMPORTANT MEMORY INSTRUCTIONS:
+- Review the student's previous learning experiences.
+- Identify repeated mistakes and misunderstandings.
+- Adapt your explanation to address those mistakes.
+- Do not assume the student is wrong just because of a previous mistake.
+- If there is no previous memory, teach normally.
 """
 
 MODELS = [
@@ -32,19 +41,33 @@ MODELS = [
 ]
 
 
-def ask_tutor(question):
+def ask_tutor(question, student_id=None, subject=None, topic=None):
     if not API_KEY:
         print("Error: GEMINI_CLIENT_API_KEY is not set in .env")
         return None
 
+    # Retrieve the student's previous learning experiences
+    memory_context = "No previous learning experiences found."
+    if student_id:
+        from Learning.Agents.memory_agent import create_learning_context
+
+        memory_context = create_learning_context(
+            student_id=student_id,
+            subject=subject,
+            topic=topic
+        )
+    
     client = genai.Client(api_key=API_KEY)
+
+    prompt = f"""{SYSTEM_INSTRUCTION}\n\n{memory_context}\n\nStudent's question: {question}\n\n Use the student's previous learning experiences to personalize your explanation.
+If the student has made a similar mistake before, explain that concept more clearly."""
 
     for model_name in MODELS:
         for attempt in range(2):
             try:
                 response = client.models.generate_content(
                     model=model_name,
-                    contents=f"{SYSTEM_INSTRUCTION}\nStudent's question: {question}",
+                    contents=prompt,
                 )
                 reply = (response.text or "").replace("*", "").strip()
                 print(f"Chatbot Response ({model_name}): {reply}")
@@ -68,10 +91,32 @@ def ask_tutor(question):
 # Debugging code to test the ask_tutor function
 
 
+
+# ===================== DEBUGGING AND TESTING SECTION =====================
+
 # if __name__ == "__main__":
-#     test_question = "Can you explain the concept of photosynthesis?"
-#     response = ask_tutor(test_question)
+
+#     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "Base.settings")
+
+#     import django
+#     django.setup()
+
+#     test_question = "Can you explain photosynthesis?"
+
+#     response = ask_tutor(
+#         question=test_question,
+#         student_id="student_001",
+#         subject="Biology",
+#         topic="Photosynthesis"
+#     )
+
 #     if response:
-#         print(f"Tutor's Response: {response}")
+#         print("\n========== TUTOR RESPONSE ==========")
+#         print(response)
 #     else:
-#         print("Failed to get a response from the tutor.")
+#         print("\nFailed to get a response from the tutor.")
+
+
+
+
+# Run This To The Terminal :- python -m Learning.Agents.tutor_agent
