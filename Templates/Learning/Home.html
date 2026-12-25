@@ -93,7 +93,7 @@
       <header class="topbar">
         <div class="brand">
           <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">☰</button>
-          <h1>🎓 AI-Powered Tutor & Quiz App</h1>
+          <h1>🎓 Study Buddy – Autonomous AI Learning Agent</h1>
         </div>
 
         <div class="controls">
@@ -114,6 +114,7 @@
       <nav class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="ask" role="tab">Ask a Question</button>
         <button class="tab-btn" data-tab="quiz" role="tab">Take a Quiz</button>
+        <button class="tab-btn" data-tab="evaluate" role="tab">Evaluate Your Answer</button>
       </nav>
 
       <!-- Tab 1: Ask a Question - Chat Interface -->
@@ -210,6 +211,83 @@
           <div id="quizOutput"></div>
         </div>
       </section>
+
+
+      <!-- Tab 3: Evaluate Your Answer -->
+      <section class="panel " id="panel-evaluate">
+
+        <div class="card evaluation-card">
+
+          <div class="evaluation-header">
+            <div class="evaluation-icon">✍️</div>
+            <div>
+              <h3>Evaluate Your Answer</h3>
+              <p class="hint">
+                Test your understanding and get personalized AI feedback.
+              </p>
+            </div>
+          </div>
+
+          <div class="evaluation-info">
+            <span>🎯 AI Answer Checker</span>
+            <span>📚 Personalized Feedback</span>
+            <span>🧠 Learning Memory</span>
+          </div>
+
+          <form id="evaluationForm"
+                data-evaluate-url="{% url 'EvaluateAnswer' %}">
+
+            {% csrf_token %}
+
+            <div class="evaluation-field">
+              <label for="evaluationQuestion">Your Question</label>
+              <textarea
+                id="evaluationQuestion"
+                name="question"
+                placeholder="Enter the question you want to answer..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="evaluation-field">
+              <label for="evaluationTopic">Topic</label>
+              <input
+                type="text"
+                id="evaluationTopic"
+                name="topic"
+                placeholder="e.g. Photosynthesis, Python Loops..."
+                required
+              >
+            </div>
+
+            <div class="evaluation-field">
+              <label for="studentAnswer">Your Answer</label>
+              <textarea
+                id="studentAnswer"
+                name="student_answer"
+                placeholder="Write your answer here..."
+                required
+              ></textarea>
+            </div>
+      
+            <div class="evaluation-actions">
+              <button type="submit"
+                      class="btn-primary"
+                      id="evaluateBtn">
+                ✨ Evaluate My Answer
+              </button>
+            </div>
+
+          </form>
+
+          <div class="output" id="evaluationOutput" hidden></div>
+
+        </div>
+
+      </section>
+
+
+
 
       <footer class="footer">
         Powered by AI • Your Personal Learning Assistant

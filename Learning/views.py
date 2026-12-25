@@ -69,3 +69,51 @@ def GetExplanation(request):
             {"error": "AI is temporarily unavailable."},
             status=500
         )
+
+
+
+@require_POST
+def EvaluateAnswer(request):
+    student_answer = request.POST.get("student_answer", "").strip()
+    question = request.POST.get("question", "").strip()
+    subject = request.POST.get("subject", "").strip()
+    topic = request.POST.get("topic", "").strip()
+
+    if not all([student_answer, question, subject, topic]):
+        return JsonResponse(
+            {"error": "All fields are required."},
+            status=400
+        )
+
+    if any(len(value) > 5000 for value in [
+        student_answer, question, subject, topic
+    ]):
+        return JsonResponse(
+            {"error": "One or more fields are too long."},
+            status=400
+        )
+
+
+    try:
+        from .Agents.evaluation import evaluate_student_answer
+
+        # Temporary student ID until login/registration is implemented.
+        student_id = "student_001"
+
+        result = evaluate_student_answer(
+            student_id=student_id,
+            subject=subject,
+            topic=topic,
+            question=question,
+            student_answer=student_answer
+        )
+
+        return JsonResponse(result)
+
+    except Exception as e:
+        print(f"Evaluation error: {e}")
+
+        return JsonResponse(
+            {"error": "Unable to evaluate your answer. Please try again."},
+            status=500
+        )

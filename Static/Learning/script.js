@@ -337,3 +337,97 @@ newChatBtn?.addEventListener("click", () => {
     questionInput.focus();
 
 });
+
+
+
+/* =========================================
+   6. AI ANSWER EVALUATION
+   ========================================= */
+
+const evaluationForm = document.getElementById('evaluationForm');
+const evaluationOutput = document.getElementById('evaluationOutput');
+const evaluateBtn = document.getElementById('evaluateBtn');
+
+evaluationForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const question = document.getElementById('evaluationQuestion').value.trim();
+  const topic = document.getElementById('evaluationTopic').value.trim();
+  const studentAnswer = document.getElementById('studentAnswer').value.trim();
+  const subject = document.getElementById('subject').value;
+
+  if (!question || !topic || !studentAnswer) {
+    alert('Please fill in all fields.');
+    return;
+  }
+
+  const formData = new FormData(evaluationForm);
+  formData.set('subject', subject);
+
+  const csrfToken = evaluationForm.querySelector(
+    '[name=csrfmiddlewaretoken]'
+  ).value;
+
+  evaluationOutput.hidden = false;
+  evaluationOutput.textContent = 'Evaluating your answer...';
+  evaluateBtn.disabled = true;
+  evaluateBtn.textContent = 'Evaluating...';
+
+  try {
+    const response = await fetch(evaluationForm.dataset.evaluateUrl, {
+      method: 'POST',
+      headers: {
+        'X-CSRFToken': csrfToken
+      },
+      body: formData
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Evaluation failed.');
+    }
+
+    // Safely display the AI response
+    evaluationOutput.innerHTML = '';
+
+    const resultBox = document.createElement('div');
+
+    const heading = document.createElement('h3');
+    heading.textContent = result.is_correct
+      ? '✅ Correct Answer!'
+      : '❌ Needs Improvement';
+
+    resultBox.appendChild(heading);
+
+    const fields = [
+      ['Correct Answer', result.correct_answer],
+      ['Mistake Type', result.mistake_type || 'None'],
+      ['Lesson Learned', result.learning_lesson],
+      ['AI Feedback', result.feedback]
+    ];
+
+    fields.forEach(([label, value]) => {
+      const paragraph = document.createElement('p');
+      const strong = document.createElement('strong');
+
+      strong.textContent = label + ': ';
+      paragraph.appendChild(strong);
+      paragraph.appendChild(
+        document.createTextNode(value || 'Not available')
+      );
+
+      resultBox.appendChild(paragraph);
+    });
+
+    evaluationOutput.appendChild(resultBox);
+
+  } catch (error) {
+    evaluationOutput.textContent = error.message;
+    console.error('Evaluation error:', error);
+
+  } finally {
+    evaluateBtn.disabled = false;
+    evaluateBtn.textContent = 'Evaluate My Answer';
+  }
+});
