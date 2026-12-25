@@ -1,3 +1,7 @@
+// =========================================
+// 1. GLOBAL ELEMENTS
+// =========================================
+
 const html = document.documentElement;
 const styleButtons = document.querySelectorAll('[data-set-style]');
 const modeToggle = document.getElementById('modeToggle');
@@ -6,320 +10,330 @@ const sidebar = document.getElementById('sidebar');
 const tabButtons = document.querySelectorAll('.tab-btn');
 const panels = document.querySelectorAll('.panel');
 
-const questionInput = document.getElementById('questionInput');
-const askBtn = document.getElementById('askBtn');
-const answerOutput = document.getElementById('answerOutput');
 
-const quizBtn = document.getElementById('quizBtn');
-const quizOutput = document.getElementById('quizOutput');
+// =========================================
+// 2. CHAT ELEMENTS
+// =========================================
 
-/* =========================================
-   1. THEME & STYLE PERSISTENCE
-   ========================================= */
-function applyStyle(style) {
-  html.setAttribute('data-style', style);
-  localStorage.setItem('app-style', style);
-  styleButtons.forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.setStyle === style);
-  });
-}
+const askForm = document.getElementById("askForm");
+const questionInput = document.getElementById("questionInput");
+const chatMessages = document.getElementById("chatMessages");
+const askBtn = document.getElementById("askBtn");
+const welcomeScreen = document.getElementById("welcomeScreen");
+const newChatBtn = document.getElementById("newChatBtn");
 
-function applyTheme(theme) {
-  html.setAttribute('data-theme', theme);
-  localStorage.setItem('app-theme', theme);
-  modeToggle.textContent = theme === 'dark' ? '🌙 Dark' : '☀️ Light';
-}
 
-applyStyle(localStorage.getItem('app-style') || 'pro');
-applyTheme(localStorage.getItem('app-theme') || 'dark');
+// =========================================
+// 3. THEME SWITCHER
+// =========================================
 
-styleButtons.forEach((btn) => {
-  btn.addEventListener('click', () => applyStyle(btn.dataset.setStyle));
+styleButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        html.dataset.style = button.dataset.setStyle;
+
+        styleButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+    });
 });
 
-modeToggle.addEventListener('click', () => {
-  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  applyTheme(next);
-});
-/* =========================================
-   2. MOBILE SIDEBAR & TABS
-   ========================================= */
-mobileToggle.addEventListener('click', () => {
-  sidebar.classList.toggle('open');
-});
 
-tabButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    tabButtons.forEach((b) => b.classList.remove('active'));
-    panels.forEach((p) => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
-  });
-});
+// =========================================
+// 4. DARK / LIGHT MODE
+// =========================================
 
-/* =========================================
-   3. READ SIDEBAR PREFERENCES
-   ========================================= */
-function getPreferences() {
-  return {
-    subject: document.getElementById('subject').value,
-    level: document.getElementById('level').value,
-    style: document.getElementById('style').value,
-    language: document.getElementById('language').value,
-    background: document.getElementById('background').value,
-  };
+if (modeToggle) {
+    modeToggle.addEventListener("click", () => {
+
+        const currentTheme = html.dataset.theme;
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+        html.dataset.theme = newTheme;
+
+        modeToggle.textContent =
+            newTheme === "dark" ? "🌙 Dark" : "☀️ Light";
+    });
 }
 
 
-/* =========================================
-   4. ASK A QUESTION - GEMINI AI
-========================================= */
+// =========================================
+// 5. MOBILE SIDEBAR
+// =========================================
+
+if (mobileToggle && sidebar) {
+    mobileToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("open");
+    });
+}
 
 
-// Add Copy buttons to code blocks
-function addCopyButtons(container) {
+// =========================================
+// 6. TAB SWITCHING
+// =========================================
 
-    container.querySelectorAll("pre").forEach((pre) => {
+tabButtons.forEach(button => {
 
-        // Prevent duplicate buttons
+    button.addEventListener("click", () => {
+
+        const targetTab = button.dataset.tab;
+
+        tabButtons.forEach(btn => btn.classList.remove("active"));
+        panels.forEach(panel => panel.classList.remove("active"));
+
+        button.classList.add("active");
+
+        const targetPanel = document.getElementById(`panel-${targetTab}`);
+
+        if (targetPanel) {
+            targetPanel.classList.add("active");
+        }
+
+    });
+
+});
+
+
+// =========================================
+// 7. ASK TUTOR CHAT
+// =========================================
+
+// Add messages
+function addChatMessage(message, sender) {
+
+    welcomeScreen?.remove();
+
+    const wrapper = document.createElement("div");
+    wrapper.className = `chat-message ${sender}`;
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+    avatar.textContent = sender === "user" ? "👤" : "🎓";
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    const bubble = document.createElement("div");
+    bubble.className = "message-bubble";
+
+    if (sender === "user") {
+        bubble.textContent = message;
+    } else {
+        const rendered = typeof marked !== "undefined"
+            ? marked.parse(message)
+            : message;
+
+        bubble.innerHTML = typeof DOMPurify !== "undefined"
+            ? DOMPurify.sanitize(rendered)
+            : document.createTextNode(message).textContent;
+    }
+
+    content.appendChild(bubble);
+
+    if (sender === "assistant") {
+        addChatCopyButtons(bubble);
+    }
+
+    if (sender === "user") {
+        wrapper.append(content, avatar);
+    } else {
+        wrapper.append(avatar, content);
+    }
+
+    chatMessages.appendChild(wrapper);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+
+// Copy code buttons
+function addChatCopyButtons(container) {
+
+    container.querySelectorAll("pre").forEach(pre => {
+
         if (pre.querySelector(".copy-btn")) return;
 
-        const btn = document.createElement("button");
+        const code = pre.querySelector("code");
+        if (!code) return;
 
-        btn.className = "copy-btn";
-        btn.type = "button";
-        btn.textContent = "Copy";
+        const button = document.createElement("button");
+        button.className = "copy-btn";
+        button.type = "button";
+        button.textContent = "Copy";
 
-        btn.addEventListener("click", async () => {
-
-            const code = pre.querySelector("code")?.innerText || "";
-
+        button.addEventListener("click", async () => {
             try {
-
-                await navigator.clipboard.writeText(code);
-
-                btn.textContent = "Copied!";
+                await navigator.clipboard.writeText(code.innerText);
+                button.textContent = "Copied!";
 
                 setTimeout(() => {
-                    btn.textContent = "Copy";
+                    button.textContent = "Copy";
                 }, 1500);
-
-            } catch (error) {
-
-                console.error("Copy failed:", error);
-                btn.textContent = "Copy failed";
+            } catch {
+                button.textContent = "Copy failed";
             }
         });
 
-        // Place button before code block
-        pre.parentNode.insertBefore(btn, pre);
-
+        pre.appendChild(button);
     });
 }
 
 
+// Typing indicator
+function showTypingIndicator() {
 
+    const wrapper = document.createElement("div");
+    wrapper.className = "chat-message assistant";
+    wrapper.id = "typingIndicator";
 
-// Display Gemini's Markdown answer properly
-function displayTutorAnswer(answer) {
+    wrapper.innerHTML = `
+        <div class="message-avatar">🎓</div>
+        <div class="message-content">
+            <div class="message-bubble typing-indicator">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    `;
 
-    // Convert Markdown into HTML
-    const html = marked.parse(answer);
-
-    // Sanitize HTML for security
-    const safeHTML = DOMPurify.sanitize(html);
-
-    // Display formatted answer
-    answerOutput.innerHTML = safeHTML;
-
-    // Add Copy buttons to code blocks
-    addCopyButtons(answerOutput);
+    chatMessages.appendChild(wrapper);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
 
+// Send question to Django
+askForm?.addEventListener("submit", async event => {
 
-// Send student's question and preferences to Django
-async function generateExplanation(question, prefs) {
-
-    const url = askBtn.dataset.askUrl;
-
-    // Get CSRF token from Ask Question form
-    const csrfToken = document.querySelector(
-        "#askForm [name='csrfmiddlewaretoken']"
-    )?.value;
-
-    if (!url) {
-        throw new Error("Ask Tutor URL is missing.");
-    }
-
-    if (!csrfToken) {
-        throw new Error("CSRF token not found in Ask Question form.");
-    }
-
-    const response = await fetch(url, {
-
-        method: "POST",
-
-        headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-            "X-CSRFToken": csrfToken
-        },
-
-        body: new URLSearchParams({
-
-            question: question,
-
-            subject: prefs.subject,
-            level: prefs.level,
-            style: prefs.style,
-            language: prefs.language,
-            background: prefs.background
-
-        })
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-        throw new Error(result.error || "Something went wrong.");
-    }
-
-    return result.answer;
-}
-
-
-// Handle Ask button click
-async function handleAsk() {
+    event.preventDefault();
 
     const question = questionInput.value.trim();
 
-    if (!question) {
-        questionInput.focus();
+    if (!question || askBtn.disabled) return;
+
+    const askUrl = askBtn.dataset.askUrl;
+
+    if (!askUrl) {
+        console.error("GetExplanation URL missing.");
         return;
     }
 
-    answerOutput.hidden = false;
+    addChatMessage(question, "user");
 
-    answerOutput.textContent =
-        "Thinking... Gemini is preparing your explanation.";
-
+    questionInput.value = "";
+    questionInput.style.height = "auto";
     askBtn.disabled = true;
-    askBtn.textContent = "Generating...";
+
+    showTypingIndicator();
 
     try {
 
-        // Get all sidebar preferences
-        const preferences = getPreferences();
+        const formData = new URLSearchParams();
 
-        // Get real Gemini answer from Django
-        const answer = await generateExplanation(
-            question,
-            preferences
-        );
+        formData.append("question", question);
 
-        // Display answer with copyable code blocks
-        displayTutorAnswer(answer);
+        ["subject", "level", "style", "language", "background"]
+            .forEach(id => {
+                formData.append(
+                    id,
+                    document.getElementById(id)?.value || ""
+                );
+            });
+
+        const csrfToken = askForm.querySelector(
+            '[name="csrfmiddlewaretoken"]'
+        )?.value;
+
+        const response = await fetch(askUrl, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": csrfToken || ""
+            },
+            body: formData.toString()
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI Tutor request failed.");
+        }
+
+        const answer =
+            data.answer ||
+            data.explanation ||
+            data.response ||
+            data.message;
+
+        if (!answer) {
+            throw new Error("No answer received from AI Tutor.");
+        }
+
+        addChatMessage(answer, "assistant");
 
     } catch (error) {
 
-        answerOutput.textContent = error.message;
+        document.getElementById("typingIndicator")?.remove();
 
-        console.error("Ask Tutor Error:", error);
+        const errorElement = document.createElement("div");
+        errorElement.className = "chat-error";
+        errorElement.textContent = error.message;
+
+        chatMessages.appendChild(errorElement);
 
     } finally {
 
+        document.getElementById("typingIndicator")?.remove();
+
         askBtn.disabled = false;
-        askBtn.textContent = "Get Explanation";
-    }
-}
+        questionInput.focus();
 
-
-// Ask button event
-askBtn.addEventListener("click", handleAsk);
-
-
-// Ctrl + Enter shortcut
-questionInput.addEventListener("keydown", (event) => {
-
-    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
-        handleAsk();
     }
 
 });
 
 
-/* =========================================
-   5. TAKE A QUIZ (Replace with API call)
-   ========================================= */
-function generateQuizQuestions(prefs) {
-  return [
-    {
-      q: `In ${prefs.subject}, what is the base case for a recursive factorial function?`,
-      options: ['n == 0 or n == 1', 'n == -1', 'n == 10', 'No base case needed'],
-      answer: 0,
-      explanation: 'Stopping at 0 or 1 prevents infinite recursion because 0! = 1 and 1! = 1.',
-    },
-    {
-      q: 'What is the time complexity of a standard iterative factorial loop for n?',
-      options: ['O(1)', 'O(log n)', 'O(n)', 'O(n^2)'],
-      answer: 2,
-      explanation: 'The loop runs once for every integer from 1 to n, making it linear time O(n).',
-    },
-  ];
-}
-quizBtn.addEventListener('click', () => {
-  const questions = generateQuizQuestions(getPreferences());
-  let score = 0;
-  let answered = 0;
+// Ctrl + Enter to send
+questionInput?.addEventListener("keydown", event => {
 
-  quizOutput.innerHTML = '';
+    if (event.key === "Enter" && event.ctrlKey) {
+        event.preventDefault();
+        askForm.requestSubmit();
+    }
 
-  const summary = document.createElement('div');
-  summary.className = 'score-summary';
+});
 
-  questions.forEach((item, idx) => {
-    const box = document.createElement('div');
-    box.className = 'quiz-item';
-    box.innerHTML = `<p><strong>Q${idx + 1}:</strong> ${item.q}</p>`;
 
-    const opts = document.createElement('div');
-    opts.className = 'quiz-options';
+// Auto resize input
+questionInput?.addEventListener("input", () => {
 
-    const feedback = document.createElement('div');
-    feedback.className = 'feedback';
+    questionInput.style.height = "auto";
 
-    item.options.forEach((text, optIdx) => {
-      const btn = document.createElement('button');
-      btn.className = 'quiz-opt';
-      btn.textContent = text;
+    questionInput.style.height =
+        Math.min(questionInput.scrollHeight, 150) + "px";
 
-      btn.addEventListener('click', () => {
-        if (box.dataset.done) return;
-        box.dataset.done = 'true';
-        answered++;
+});
 
-        if (optIdx === item.answer) {
-          btn.classList.add('correct');
-          score++;
-          feedback.textContent = `✅ Correct! ${item.explanation}`;
-        } else {
-          btn.classList.add('wrong');
-          opts.children[item.answer].classList.add('correct');
-          feedback.textContent = `❌ Not quite. ${item.explanation}`;
-        }
 
-        if (answered === questions.length) {
-          summary.textContent = `Final Score: ${score} / ${questions.length}`;
-        }
-      });
+// Suggested questions
+document.querySelectorAll(".suggestion-btn").forEach(button => {
 
-      opts.appendChild(btn);
+    button.addEventListener("click", () => {
+
+        questionInput.value = button.textContent.trim();
+        askForm.requestSubmit();
+
     });
 
-    box.appendChild(opts);
-    box.appendChild(feedback);
-    quizOutput.appendChild(box);
-  });
+});
 
-  quizOutput.appendChild(summary);
+
+// New chat
+newChatBtn?.addEventListener("click", () => {
+
+    chatMessages.innerHTML = "";
+
+    if (welcomeScreen) {
+        chatMessages.appendChild(welcomeScreen);
+        welcomeScreen.style.display = "block";
+    }
+
+    questionInput.value = "";
+    questionInput.focus();
+
 });

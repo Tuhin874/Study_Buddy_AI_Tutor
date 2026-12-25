@@ -116,19 +116,88 @@
         <button class="tab-btn" data-tab="quiz" role="tab">Take a Quiz</button>
       </nav>
 
-      <!-- Tab 1: Ask a Question -->
+      <!-- Tab 1: Ask a Question - Chat Interface -->
       <section class="panel active" id="panel-ask">
-        <div class="card">
-          <h3>Ask Your Question</h3>
-          <p class="hint">What would you like to learn today? (Press Ctrl+Enter to submit)</p>
-          <form id="askForm">
-            {% csrf_token %}
-            <textarea
-            id="questionInput"
-            placeholder="e.g., What is the code for the factorial program in Python?"> </textarea>
-            <button type="button" class="btn-primary" id="askBtn" data-ask-url="{% url 'GetExplanation' %}">Get Explanation </button>
-          </form>
-          <div class="output" id="answerOutput" hidden></div>
+        <div class="chat-container">
+      
+          <!-- Chat Header -->
+          <div class="chat-header">
+            <div>
+              <h3>AI Tutor</h3>
+              <p class="chat-status">
+                <span class="status-dot"></span>
+                Your personal learning assistant
+              </p>
+            </div>
+            <button type="button" class="new-chat-btn" id="newChatBtn">
+              + New Chat
+            </button>
+          </div>
+      
+          <!-- Chat Messages -->
+          <div class="chat-messages" id="chatMessages">
+      
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+              <div class="welcome-icon">🎓</div>
+              <h2>What would you like to learn today?</h2>
+              <p>Ask me anything. I'll explain it step by step based on your learning preferences.</p>
+      
+              <div class="suggestion-list">
+                <button type="button" class="suggestion-btn">
+                  Explain Python functions
+                </button>
+                <button type="button" class="suggestion-btn">
+                  What is Data Structures?
+                </button>
+                <button type="button" class="suggestion-btn">
+                  Explain Object Oriented Programming
+                </button>
+              </div>
+            </div>
+      
+          </div>
+      
+          <!-- Message Composer -->
+          <div class="chat-composer">
+            <form id="askForm">
+              {% csrf_token %}
+      
+              <div class="composer-box">
+                <textarea
+                  id="questionInput"
+                  name="question"
+                  rows="1"
+                  maxlength="2000"
+                  placeholder="Ask anything..."
+                  required
+                ></textarea>
+      
+                <div class="composer-bottom">
+                  <span class="composer-hint">
+                    AI Tutor can make mistakes. Verify important information.
+                  </span>
+      
+                  <button
+                    type="submit"
+                    class="send-btn"
+                    id="askBtn"
+                    data-ask-url="{% url 'GetExplanation' %}"
+                    aria-label="Send message"
+                  >
+                    <svg viewBox="0 0 24 24" width="21" height="21"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round">
+                      <path d="M12 19V5"></path>
+                      <path d="m5 12 7-7 7 7"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+      
         </div>
       </section>
 
