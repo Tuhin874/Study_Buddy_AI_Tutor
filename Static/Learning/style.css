@@ -624,3 +624,62 @@ textarea:focus {
     padding: 20px 18px 80px;
   }
 }
+
+
+
+/* =================================
+   AI TUTOR ANSWER FORMATTING
+================================= */
+
+.output {
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+.output h1,
+.output h2,
+.output h3 {
+    margin: 24px 0 12px;
+    font-weight: 700;
+}
+
+.output p {
+    margin: 12px 0;
+}
+
+.output ul,
+.output ol {
+    padding-left: 25px;
+    margin: 12px 0;
+}
+
+.output pre {
+    background: #151b2b;
+    color: #e5e7eb;
+    padding: 18px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 8px 0 18px;
+    white-space: pre;
+}
+
+.output pre code {
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+.copy-btn {
+    display: block;
+    margin-left: auto;
+    margin-top: 12px;
+    padding: 6px 14px;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.copy-btn:hover {
+    background: #334155;
+}

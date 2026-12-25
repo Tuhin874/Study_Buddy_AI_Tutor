@@ -13,6 +13,13 @@
   />
   <link rel="stylesheet" href="{% static 'Learning/style.css' %}">
   <!-- <link rel="stylesheet" href="style.css"> -->
+
+  <!-- Markdown Renderer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- HTML Sanitizer -->
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  
 </head>
 <body>
   <!-- GPU-Composited Mario Background Layer -->
@@ -38,6 +45,8 @@
           <option value="Data Structures">Data Structures</option>
           <option value="Computer Science">Computer Science</option>
           <option value="Physics">Physics</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Biology">Biology</option>
         </select>
       </div>
 
@@ -112,11 +121,13 @@
         <div class="card">
           <h3>Ask Your Question</h3>
           <p class="hint">What would you like to learn today? (Press Ctrl+Enter to submit)</p>
-          <textarea
+          <form id="askForm">
+            {% csrf_token %}
+            <textarea
             id="questionInput"
-            placeholder="e.g., What is the code for the factorial program in Python?"
-          ></textarea>
-          <button class="btn-primary" id="askBtn">Get Explanation</button>
+            placeholder="e.g., What is the code for the factorial program in Python?"> </textarea>
+            <button type="button" class="btn-primary" id="askBtn" data-ask-url="{% url 'GetExplanation' %}">Get Explanation </button>
+          </form>
           <div class="output" id="answerOutput" hidden></div>
         </div>
       </section>

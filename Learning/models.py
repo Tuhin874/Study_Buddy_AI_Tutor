@@ -7,6 +7,32 @@ from django.db import models
 from django.db import models
 
 
+
+# class TutorConversation(models.Model):
+
+#     # Student information
+#     student_id = models.CharField(max_length=100, db_index=True)
+
+#     # Learning information
+#     subject = models.CharField(max_length=100)
+
+#     # Student's question
+#     question = models.TextField()
+
+#     # Gemini's response
+#     answer = models.TextField()
+
+#     # Date and time
+#     created_at = models.DateTimeField(auto_now_add=True)
+
+#     class Meta:
+#         ordering = ['-created_at']
+
+#     def __str__(self):
+#         return f"{self.student_id} - {self.subject}"
+
+
+
 class StudentExperience(models.Model):
     # Student info
     student_id = models.CharField(max_length=100, db_index=True)

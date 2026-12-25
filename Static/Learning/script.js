@@ -69,60 +69,185 @@ function getPreferences() {
     background: document.getElementById('background').value,
   };
 }
+
+
 /* =========================================
-   4. ASK A QUESTION (Replace with API call)
-   ========================================= */
+   4. ASK A QUESTION - GEMINI AI
+========================================= */
+
+
+// Add Copy buttons to code blocks
 function addCopyButtons(container) {
-  container.querySelectorAll('pre').forEach((pre) => {
-    const btn = document.createElement('button');
-    btn.className = 'copy-btn';
-    btn.textContent = 'Copy';
-    btn.addEventListener('click', () => {
-      const code = pre.querySelector('code')?.innerText || pre.innerText;
-      navigator.clipboard.writeText(code);
-      btn.textContent = 'Copied!';
-      setTimeout(() => (btn.textContent = 'Copy'), 1500);
+
+    container.querySelectorAll("pre").forEach((pre) => {
+
+        // Prevent duplicate buttons
+        if (pre.querySelector(".copy-btn")) return;
+
+        const btn = document.createElement("button");
+
+        btn.className = "copy-btn";
+        btn.type = "button";
+        btn.textContent = "Copy";
+
+        btn.addEventListener("click", async () => {
+
+            const code = pre.querySelector("code")?.innerText || "";
+
+            try {
+
+                await navigator.clipboard.writeText(code);
+
+                btn.textContent = "Copied!";
+
+                setTimeout(() => {
+                    btn.textContent = "Copy";
+                }, 1500);
+
+            } catch (error) {
+
+                console.error("Copy failed:", error);
+                btn.textContent = "Copy failed";
+            }
+        });
+
+        // Place button before code block
+        pre.parentNode.insertBefore(btn, pre);
+
     });
-    pre.appendChild(btn);
-  });
 }
 
+
+
+
+// Display Gemini's Markdown answer properly
+function displayTutorAnswer(answer) {
+
+    // Convert Markdown into HTML
+    const html = marked.parse(answer);
+
+    // Sanitize HTML for security
+    const safeHTML = DOMPurify.sanitize(html);
+
+    // Display formatted answer
+    answerOutput.innerHTML = safeHTML;
+
+    // Add Copy buttons to code blocks
+    addCopyButtons(answerOutput);
+}
+
+
+
+// Send student's question and preferences to Django
 async function generateExplanation(question, prefs) {
-  // Replace this mock block with a fetch() to your backend or Gemini API
-  await new Promise((r) => setTimeout(r, 400));
 
-  return `
-    <p><strong>Tailored for:</strong> ${prefs.subject} • ${prefs.level} • ${prefs.style} (${prefs.language})</p>
-    <p>Here is a clear breakdown for <em>"${question}"</em>:</p>
-    <pre><code>def factorial(n):
-    if n == 0 or n == 1:
-        return 1
-    return n * factorial(n - 1)
+    const url = askBtn.dataset.askUrl;
 
-print(factorial(5))  # Output: 120</code></pre>
-    <p>Each recursive call multiplies <code>n</code> by <code>factorial(n - 1)</code> until it hits the base case (<code>0</code> or <code>1</code>).</p>
-  `;
+    // Get CSRF token from Ask Question form
+    const csrfToken = document.querySelector(
+        "#askForm [name='csrfmiddlewaretoken']"
+    )?.value;
+
+    if (!url) {
+        throw new Error("Ask Tutor URL is missing.");
+    }
+
+    if (!csrfToken) {
+        throw new Error("CSRF token not found in Ask Question form.");
+    }
+
+    const response = await fetch(url, {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": csrfToken
+        },
+
+        body: new URLSearchParams({
+
+            question: question,
+
+            subject: prefs.subject,
+            level: prefs.level,
+            style: prefs.style,
+            language: prefs.language,
+            background: prefs.background
+
+        })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.error || "Something went wrong.");
+    }
+
+    return result.answer;
 }
 
+
+// Handle Ask button click
 async function handleAsk() {
-  const q = questionInput.value.trim();
-  if (!q) {
-    questionInput.focus();
-    return;
-  }
-  answerOutput.hidden = false;
-  answerOutput.innerHTML = '<p>Thinking...</p>';
-  const htmlResult = await generateExplanation(q, getPreferences());
-  answerOutput.innerHTML = htmlResult;
-  addCopyButtons(answerOutput);
+
+    const question = questionInput.value.trim();
+
+    if (!question) {
+        questionInput.focus();
+        return;
+    }
+
+    answerOutput.hidden = false;
+
+    answerOutput.textContent =
+        "Thinking... Gemini is preparing your explanation.";
+
+    askBtn.disabled = true;
+    askBtn.textContent = "Generating...";
+
+    try {
+
+        // Get all sidebar preferences
+        const preferences = getPreferences();
+
+        // Get real Gemini answer from Django
+        const answer = await generateExplanation(
+            question,
+            preferences
+        );
+
+        // Display answer with copyable code blocks
+        displayTutorAnswer(answer);
+
+    } catch (error) {
+
+        answerOutput.textContent = error.message;
+
+        console.error("Ask Tutor Error:", error);
+
+    } finally {
+
+        askBtn.disabled = false;
+        askBtn.textContent = "Get Explanation";
+    }
 }
 
-askBtn.addEventListener('click', handleAsk);
-questionInput.addEventListener('keydown', (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-    handleAsk();
-  }
+
+// Ask button event
+askBtn.addEventListener("click", handleAsk);
+
+
+// Ctrl + Enter shortcut
+questionInput.addEventListener("keydown", (event) => {
+
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        handleAsk();
+    }
+
 });
+
+
 /* =========================================
    5. TAKE A QUIZ (Replace with API call)
    ========================================= */

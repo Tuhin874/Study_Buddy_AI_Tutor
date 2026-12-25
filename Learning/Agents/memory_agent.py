@@ -33,7 +33,7 @@ def get_student_memory(student_id, subject=None, topic=None, limit=5):
     return memories
 
 
-def create_learning_context(student_id, subject=None, topic=None):
+def create_learning_context(student_id, subject=None, topic=None, learning_level=None, language=None, learning_style=None, background=None, limit=5):
     """
     Convert previous experiences into context
     that can be provided to the AI Tutor.
@@ -42,7 +42,8 @@ def create_learning_context(student_id, subject=None, topic=None):
     memories = get_student_memory(
         student_id,
         subject,
-        topic
+        topic,
+        limit,
     )
 
     if not memories:
