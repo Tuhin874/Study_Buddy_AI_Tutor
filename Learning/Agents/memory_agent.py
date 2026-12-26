@@ -68,6 +68,9 @@ def create_learning_context(student_id, subject=None, topic=None, learning_level
     return context
 
 
+
+import re
+
 def detect_repeated_mistakes(student_id, topic=None):
     experiences = StudentExperience.objects.filter(
         student_id=student_id,
@@ -80,10 +83,19 @@ def detect_repeated_mistakes(student_id, topic=None):
     mistake_counts = {}
 
     for exp in experiences:
-        mistake_type = exp.mistake_type or "Unknown"
+        # Use the student's incorrect answer as a grouping key.
+        answer = exp.student_answer or exp.mistake_type or "Unknown"
 
-        mistake_counts[mistake_type] = (
-            mistake_counts.get(mistake_type, 0) + 1
+        mistake_key = re.sub(
+            r"[^\w\s]",
+            "",
+            answer.lower()
+        )
+
+        mistake_key = " ".join(mistake_key.split())
+
+        mistake_counts[mistake_key] = (
+            mistake_counts.get(mistake_key, 0) + 1
         )
 
     repeated_mistakes = {
@@ -93,3 +105,21 @@ def detect_repeated_mistakes(student_id, topic=None):
     }
 
     return repeated_mistakes
+
+
+def get_adaptive_teaching_strategy(student_id, topic=None):
+    repeated_mistakes = detect_repeated_mistakes(
+        student_id=student_id,
+        topic=topic
+    )
+
+    if not repeated_mistakes:
+        return "normal"
+
+    highest_count = max(repeated_mistakes.values())
+
+    if highest_count >= 3:
+        return "extra_support"
+
+    return "simplified"
+
