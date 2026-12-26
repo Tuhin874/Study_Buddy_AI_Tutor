@@ -2,6 +2,8 @@ import os
 import time
 
 
+from Learning.Agents.memory_agent import detect_repeated_mistakes
+
 
 from google import genai
 from dotenv import load_dotenv
@@ -90,12 +92,18 @@ def ask_tutor(question, student_id=None, learning_level=None, language=None, lea
 
     # Retrieve the student's previous learning experiences
     memory_context = "No previous learning experiences found."
+    repeated_mistakes = {}
+
     if student_id:
         from Learning.Agents.memory_agent import create_learning_context
 
         memory_context = create_learning_context(
+            student_id=student_id
+        )
+    
+        repeated_mistakes = detect_repeated_mistakes(
             student_id=student_id,
-            
+            topic=topic
         )
     
     client = genai.Client(api_key=API_KEY)
@@ -123,6 +131,16 @@ STUDENT PREFERENCES:
 
 PREVIOUS LEARNING EXPERIENCES:
 {memory_context}
+
+REPEATED MISTAKES TO ADDRESS:
+{repeated_mistakes}
+
+INSTRUCTIONS FOR REPEATED MISTAKES:
+- If repeated mistakes are present, address them explicitly and patiently.
+- Explain the underlying concept in a different, simpler way.
+- Give a contrasting example to prevent the same confusion.
+- Do not shame the student.
+- If there are no repeated mistakes, continue normally.
 
 CURRENT QUESTION:
 {question}

@@ -11,6 +11,9 @@ API_KEY = os.getenv("GEMINI_CLIENT_API_KEY")
 
 MODEL_NAME = "gemini-3.5-flash-lite"
 
+# Save the student's learning experience
+from Learning.Agents.experience_agent import save_student_experience
+
 
 def evaluate_student_answer(
     student_id,
@@ -74,8 +77,6 @@ Rules:
     if not isinstance(result["is_correct"], bool):
         raise ValueError("is_correct must be a boolean")
 
-    # Save the student's learning experience
-    from Learning.Agents.experience_agent import save_student_experience
 
     save_student_experience(
         student_id=student_id,

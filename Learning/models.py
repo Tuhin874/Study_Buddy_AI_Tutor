@@ -4,10 +4,6 @@ from django.db import models
 
 
 
-from django.db import models
-
-
-
 # class TutorConversation(models.Model):
 
 #     # Student information

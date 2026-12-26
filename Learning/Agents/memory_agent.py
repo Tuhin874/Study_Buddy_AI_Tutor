@@ -66,3 +66,30 @@ def create_learning_context(student_id, subject=None, topic=None, learning_level
             context += f"Lesson Learned: {memory['learning_lesson']}\n"
 
     return context
+
+
+def detect_repeated_mistakes(student_id, topic=None):
+    experiences = StudentExperience.objects.filter(
+        student_id=student_id,
+        is_correct=False
+    )
+
+    if topic:
+        experiences = experiences.filter(topic__iexact=topic)
+
+    mistake_counts = {}
+
+    for exp in experiences:
+        mistake_type = exp.mistake_type or "Unknown"
+
+        mistake_counts[mistake_type] = (
+            mistake_counts.get(mistake_type, 0) + 1
+        )
+
+    repeated_mistakes = {
+        mistake: count
+        for mistake, count in mistake_counts.items()
+        if count >= 2
+    }
+
+    return repeated_mistakes
