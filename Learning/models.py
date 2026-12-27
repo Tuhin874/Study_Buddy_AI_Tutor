@@ -50,8 +50,22 @@ class StudentExperience(models.Model):
         null=True
     )
 
-    # Reusable lesson learned from this experience
+     # Reusable lesson learned from this experience
     learning_lesson = models.TextField(blank=True)
+
+    # Track outdated lessons and corrected experiences
+    is_outdated = models.BooleanField(default=False)
+
+    updated_from = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="corrected_experiences"
+    )
+
+    # Timestamp
+    created_at = models.DateTimeField(auto_now_add=True)
 
     # Timestamp
     created_at = models.DateTimeField(auto_now_add=True)

@@ -50,9 +50,40 @@ Return ONLY valid JSON in this exact format:
 Rules:
 1. is_correct must be true or false.
 2. If the answer is correct, mistake_type must be an empty string.
-3. If incorrect, identify the type of mistake.
-4. Explain the correct concept simply.
-5. Do not mark a partially correct answer as completely wrong.
+3. If incorrect, select exactly ONE mistake_type from this list:
+
+   - conceptual_error
+   - incomplete_answer
+   - factual_error
+   - terminology_confusion
+   - calculation_error
+   - logical_error
+   - misunderstanding_of_question
+   - irrelevant_answer
+   - other
+
+4. Always use the exact spelling of these categories.
+5. Choose the category that best describes the underlying reason for the mistake.
+6. Do not create new category names.
+7. Do not classify an incomplete answer as a conceptual error unless the concept itself is misunderstood.
+8. Always explain the correct concept simply.
+
+9. Do not mark a partially correct answer as completely wrong.
+
+10. learning_lesson must NEVER be empty.
+
+11. If the student's answer is CORRECT:
+    - mistake_type must be an empty string.
+    - learning_lesson must explain the important concept
+      or principle demonstrated by the correct answer.
+    - Make the lesson reusable for future questions.
+
+12. If the student's answer is INCORRECT:
+    - learning_lesson must explain the underlying mistake.
+    - Explain the correct concept.
+    - Give a simple tip to avoid repeating the mistake.
+
+13. Keep learning_lesson short, clear and educational.
 """
 
     response = client.models.generate_content(

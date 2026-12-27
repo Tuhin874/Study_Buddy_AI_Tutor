@@ -1,23 +1,102 @@
+
+import re
+from django.db.models import Q
 from Learning.models import StudentExperience
 
 
-def get_student_memory(student_id, subject=None, topic=None, limit=5):
+def _get_keywords(text):
+    """Extract meaningful words for basic relevance matching."""
+    if not text:
+        return set()
+
+    words = re.findall(r"[a-zA-Z0-9]+", text.lower())
+
+    stop_words = {
+        "the", "is", "are", "was", "were", "a", "an",
+        "in", "on", "of", "to", "for", "and", "or",
+        "what", "how", "why", "explain", "with", "this",
+        "that", "from", "it", "me", "my", "your"
+    }
+
+    return {
+        word for word in words
+        if len(word) > 2 and word not in stop_words
+    }
+
+
+def _calculate_relevance(memory, topic=None, question=None):
+    """Score how relevant a previous experience is."""
+    score = 0
+
+    current_topic = (topic or "").strip().lower()
+    old_topic = (memory.topic or "").strip().lower()
+
+    if current_topic and old_topic == current_topic:
+        score += 10
+
+    current_keywords = (
+        _get_keywords(topic) | _get_keywords(question)
+    )
+
+    old_keywords = (
+        _get_keywords(memory.topic)
+        | _get_keywords(memory.question)
+        | _get_keywords(memory.learning_lesson)
+    )
+
+    shared_keywords = current_keywords & old_keywords
+
+    score += len(shared_keywords) * 2
+
+    return score
+
+
+def get_student_memory(
+    student_id,
+    subject=None,
+    topic=None,
+    limit=5,
+    question=None
+):
     """
-    Retrieve a student's previous learning experiences
-    so the AI Tutor can understand their past mistakes."""
-    # Fetch the last 'limit' experiences for the student
-    experiences = StudentExperience.objects.filter(student_id=student_id)
+    Retrieve relevant previous learning experiences.
+    Prioritizes exact topics and meaningful cross-topic connections.
+    """
+
+    experiences = StudentExperience.objects.filter(
+        student_id=student_id,
+        is_outdated=False
+    )
 
     if subject:
-        experiences = experiences.filter(subject=subject)
-    if topic:
-        experiences = experiences.filter(topic=topic)
+        experiences = experiences.filter(subject__iexact=subject)
 
-    experiences = experiences.order_by('-created_at')[:limit]
+    candidates = list(
+        experiences.order_by("-created_at")[:100]
+    )
 
-    # Create a summary of the experiences
+    scored_memories = []
+
+    for exp in candidates:
+        score = _calculate_relevance(
+            exp,
+            topic=topic,
+            question=question
+        )
+
+        # Exact topic matches are always useful.
+        # Other topics must share meaningful keywords.
+        if score >= 2:
+            scored_memories.append((score, exp))
+
+    scored_memories.sort(
+        key=lambda item: (item[0], item[1].created_at),
+        reverse=True
+    )
+
     memories = []
-    for exp in experiences:
+
+    for score, exp in scored_memories[:limit]:
         memories.append({
             "subject": exp.subject,
             "topic": exp.topic,
@@ -27,29 +106,40 @@ def get_student_memory(student_id, subject=None, topic=None, limit=5):
             "is_correct": exp.is_correct,
             "mistake_type": exp.mistake_type,
             "learning_lesson": exp.learning_lesson,
-            "created_at": exp.created_at.strftime("%Y-%m-%d %H:%M:%S"),
+            "created_at": exp.created_at.strftime(
+                "%Y-%m-%d %H:%M:%S"
+            ),
+            "relevance_score": score,
         })
 
     return memories
 
 
-def create_learning_context(student_id, subject=None, topic=None, learning_level=None, language=None, learning_style=None, background=None, limit=5):
-    """
-    Convert previous experiences into context
-    that can be provided to the AI Tutor.
-    """
+def create_learning_context(
+    student_id,
+    subject=None,
+    topic=None,
+    learning_level=None,
+    language=None,
+    learning_style=None,
+    background=None,
+    limit=5,
+    question=None
+):
+    """Convert relevant experiences into AI Tutor context."""
 
     memories = get_student_memory(
-        student_id,
-        subject,
-        topic,
-        limit,
+        student_id=student_id,
+        subject=subject,
+        topic=topic,
+        limit=limit,
+        question=question
     )
 
     if not memories:
-        return "No previous learning experiences found."
+        return "No relevant previous learning experiences found."
 
-    context = "STUDENT'S PREVIOUS LEARNING EXPERIENCES:\n"
+    context = "RELEVANT PREVIOUS LEARNING EXPERIENCES:\n"
 
     for index, memory in enumerate(memories, start=1):
         context += f"\nExperience {index}:\n"
@@ -68,14 +158,26 @@ def create_learning_context(student_id, subject=None, topic=None, learning_level
     return context
 
 
+def normalize_mistake(mistake):
+    if not mistake:
+        return ""
 
-import re
+    mistake = mistake.lower().strip()
+    mistake = re.sub(r"[^\w\s]", "", mistake)
+    mistake = re.sub(r"\s+", " ", mistake)
 
-def detect_repeated_mistakes(student_id, topic=None):
+    return mistake
+
+
+def detect_repeated_mistakes(student_id, subject=None, topic=None):
     experiences = StudentExperience.objects.filter(
         student_id=student_id,
-        is_correct=False
+        is_correct=False,
+        is_outdated=False
     )
+
+    if subject:
+        experiences = experiences.filter(subject__iexact=subject)
 
     if topic:
         experiences = experiences.filter(topic__iexact=topic)
@@ -83,33 +185,25 @@ def detect_repeated_mistakes(student_id, topic=None):
     mistake_counts = {}
 
     for exp in experiences:
-        # Use the student's incorrect answer as a grouping key.
-        answer = exp.student_answer or exp.mistake_type or "Unknown"
-
-        mistake_key = re.sub(
-            r"[^\w\s]",
-            "",
-            answer.lower()
+        mistake_key = normalize_mistake(
+            exp.student_answer or exp.mistake_type or "Unknown"
         )
-
-        mistake_key = " ".join(mistake_key.split())
 
         mistake_counts[mistake_key] = (
             mistake_counts.get(mistake_key, 0) + 1
         )
 
-    repeated_mistakes = {
+    return {
         mistake: count
         for mistake, count in mistake_counts.items()
         if count >= 2
     }
 
-    return repeated_mistakes
 
-
-def get_adaptive_teaching_strategy(student_id, topic=None):
+def get_adaptive_teaching_strategy(student_id, subject=None, topic=None):
     repeated_mistakes = detect_repeated_mistakes(
         student_id=student_id,
+        subject=subject,
         topic=topic
     )
 
@@ -123,3 +217,33 @@ def get_adaptive_teaching_strategy(student_id, topic=None):
 
     return "simplified"
 
+
+def get_successful_experiences(
+    student_id,
+    subject=None,
+    topic=None,
+    limit=5
+):
+    experiences = StudentExperience.objects.filter(
+        student_id=student_id,
+        is_correct=True
+    )
+
+    if subject:
+        experiences = experiences.filter(subject__iexact=subject)
+
+    if topic:
+        experiences = experiences.filter(topic__iexact=topic)
+
+    experiences = experiences.order_by("-created_at")[:limit]
+
+    return list(
+        experiences.values(
+            "subject",
+            "topic",
+            "question",
+            "student_answer",
+            "correct_answer",
+            "learning_lesson"
+        )
+    )
