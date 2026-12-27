@@ -1,301 +1,378 @@
+
+{% extends 'Layout/layout.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en" data-style="pro" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Study Buddy</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="{% static 'Learning/style.css' %}">
-  <!-- <link rel="stylesheet" href="style.css"> -->
 
-  <!-- Markdown Renderer -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+{% block title %}
+    AI Tutor | Study Buddy
+{% endblock %}
 
-  <!-- HTML Sanitizer -->
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-  
-</head>
-<body>
-  <!-- GPU-Composited Mario Background Layer -->
-  <div class="mario-bg" aria-hidden="true">
-    <div class="cloud cloud-1"></div>
-    <div class="cloud cloud-2"></div>
-    <div class="stars"></div>
-    <div class="q-block">?</div>
-    <div class="pipe"></div>
-    <div class="ground"></div>
-  </div>
 
-  <div class="app-shell">
-    <!-- Sidebar: Learning Preferences -->
-    <aside class="sidebar" id="sidebar">
-      <h2>Learning Preferences</h2>
+{% block content %}
 
-      <div class="field">
-        <label for="subject">Select Subject</label>
-        <select id="subject">
-          <option value="Programming">Programming</option>
-          <option value="Mathematics">Mathematics</option>
-          <option value="Data Structures">Data Structures</option>
-          <option value="Computer Science">Computer Science</option>
-          <option value="Physics">Physics</option>
-          <option value="Chemistry">Chemistry</option>
-          <option value="Biology">Biology</option>
-        </select>
-      </div>
+<!-- =========================================
+     LEARNING PREFERENCES
+========================================= -->
 
-      <div class="field">
-        <label for="level">Select Learning Level</label>
-        <select id="level">
-          <option value="Beginner">Beginner</option>
-          <option value="Intermediate">Intermediate</option>
-          <option value="Advanced">Advanced</option>
-        </select>
-      </div>
+<section class="card learning-preferences">
 
-      <div class="field">
-        <label for="style">Learning Style</label>
-        <select id="style">
-          <option value="Visual">Visual</option>
-          <option value="Practical">Practical / Examples</option>
-          <option value="Conceptual">Conceptual / Deep Dive</option>
-        </select>
-      </div>
+    <div class="section-heading">
+        <div>
+            <h3>Learning Preferences</h3>
+            <p>Customize how your AI tutor teaches you.</p>
+        </div>
+    </div>
 
-      <div class="field">
-        <label for="language">Preferred Language</label>
-        <select id="language">
-          <option value="English">English</option>
-          <option value="Hindi">Hindi</option>
-          <option value="Bengali">Bengali</option>
-          <option value="Spanish">Spanish</option>
-        </select>
-      </div>
+    <div class="preferences-grid">
 
-      <div class="field">
-        <label for="background">Background Knowledge</label>
-        <select id="background">
-          <option value="Beginner">Beginner</option>
-          <option value="Some Experience">Some Experience</option>
-          <option value="Experienced">Experienced</option>
-        </select>
-      </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="main">
-      <header class="topbar">
-        <div class="brand">
-          <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">☰</button>
-          <h1>🎓 Study Buddy – Autonomous AI Learning Agent</h1>
+        <div class="field">
+            <label for="subject">Subject</label>
+            <select id="subject" class="select">
+                <option value="Programming">Programming</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Data Structures">Data Structures</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Biology">Biology</option>
+            </select>
         </div>
 
-        <div class="controls">
-          <!-- Style Switcher: Pro vs Mario -->
-          <div class="pill-group" role="group" aria-label="Theme Style">
-            <button class="pill-btn active" data-set-style="pro">Pro</button>
-            <button class="pill-btn" data-set-style="mario">Mario</button>
-          </div>
-
-          <!-- Mode Toggle: Light vs Dark -->
-          <button class="pill-btn active" id="modeToggle" aria-label="Toggle Light/Dark Mode">
-            🌙 Dark
-          </button>
+        <div class="field">
+            <label for="level">Learning Level</label>
+            <select id="level" class="select">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select>
         </div>
-      </header>
 
-      <!-- Tabs -->
-      <nav class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="ask" role="tab">Ask a Question</button>
-        <button class="tab-btn" data-tab="quiz" role="tab">Take a Quiz</button>
-        <button class="tab-btn" data-tab="evaluate" role="tab">Evaluate Your Answer</button>
-      </nav>
+        <div class="field">
+            <label for="style">Learning Style</label>
+            <select id="style" class="select">
+                <option value="Visual">Visual</option>
+                <option value="Practical">Practical / Examples</option>
+                <option value="Conceptual">Conceptual / Deep Dive</option>
+            </select>
+        </div>
 
-      <!-- Tab 1: Ask a Question - Chat Interface -->
-      <section class="panel active" id="panel-ask">
+        <div class="field">
+            <label for="language">Preferred Language</label>
+            <select id="language" class="select">
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Spanish">Spanish</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="background">Background Knowledge</label>
+            <select id="background" class="select">
+                <option value="Beginner">Beginner</option>
+                <option value="Some Experience">Some Experience</option>
+                <option value="Experienced">Experienced</option>
+            </select>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     AI TUTOR WORKSPACE
+========================================= -->
+
+<section class="tutor-workspace">
+
+    <!-- TABS -->
+
+    <nav class="tabs" role="tablist">
+
+        <button class="tab-btn active"
+                data-tab="ask"
+                role="tab">
+            💬 Ask a Question
+        </button>
+
+        <button class="tab-btn"
+                data-tab="quiz"
+                role="tab">
+            📝 Take a Quiz
+        </button>
+
+        <button class="tab-btn"
+                data-tab="evaluate"
+                role="tab">
+            ✍️ Evaluate Answer
+        </button>
+
+    </nav>
+
+
+    <!-- =====================================
+         TAB 1: AI TUTOR CHAT
+    ====================================== -->
+
+    <section class="panel active" id="panel-ask">
+
         <div class="chat-container">
-      
-          <!-- Chat Header -->
-          <div class="chat-header">
-            <div>
-              <h3>AI Tutor</h3>
-              <p class="chat-status">
-                <span class="status-dot"></span>
-                Your personal learning assistant
-              </p>
-            </div>
-            <button type="button" class="new-chat-btn" id="newChatBtn">
-              + New Chat
-            </button>
-          </div>
-      
-          <!-- Chat Messages -->
-          <div class="chat-messages" id="chatMessages">
-      
-            <!-- Welcome Screen -->
-            <div class="welcome-screen" id="welcomeScreen">
-              <div class="welcome-icon">🎓</div>
-              <h2>What would you like to learn today?</h2>
-              <p>Ask me anything. I'll explain it step by step based on your learning preferences.</p>
-      
-              <div class="suggestion-list">
-                <button type="button" class="suggestion-btn">
-                  Explain Python functions
-                </button>
-                <button type="button" class="suggestion-btn">
-                  What is Data Structures?
-                </button>
-                <button type="button" class="suggestion-btn">
-                  Explain Object Oriented Programming
-                </button>
-              </div>
-            </div>
-      
-          </div>
-      
-          <!-- Message Composer -->
-          <div class="chat-composer">
-            <form id="askForm">
-              {% csrf_token %}
-      
-              <div class="composer-box">
-                <textarea
-                  id="questionInput"
-                  name="question"
-                  rows="1"
-                  maxlength="2000"
-                  placeholder="Ask anything..."
-                  required
-                ></textarea>
-      
-                <div class="composer-bottom">
-                  <span class="composer-hint">
-                    AI Tutor can make mistakes. Verify important information.
-                  </span>
-      
-                  <button
-                    type="submit"
-                    class="send-btn"
-                    id="askBtn"
-                    data-ask-url="{% url 'GetExplanation' %}"
-                    aria-label="Send message"
-                  >
-                    <svg viewBox="0 0 24 24" width="21" height="21"
-                         fill="none" stroke="currentColor"
-                         stroke-width="2" stroke-linecap="round"
-                         stroke-linejoin="round">
-                      <path d="M12 19V5"></path>
-                      <path d="m5 12 7-7 7 7"></path>
-                    </svg>
-                  </button>
+
+            <div class="chat-header">
+
+                <div>
+                    <h3>AI Tutor</h3>
+
+                    <p class="chat-status">
+                        <span class="status-dot"></span>
+                        Your personal learning assistant
+                    </p>
                 </div>
-              </div>
-            </form>
-          </div>
-      
-        </div>
-      </section>
 
-      <!-- Tab 2: Take a Quiz -->
-      <section class="panel" id="panel-quiz">
+                <button type="button"
+                        class="btn btn-secondary"
+                        id="newChatBtn">
+                    + New Chat
+                </button>
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+
+            <div class="chat-messages" id="chatMessages">
+
+                <div class="welcome-screen" id="welcomeScreen">
+
+                    <div class="welcome-icon">🤖</div>
+
+                    <h2>What would you like to learn today?</h2>
+
+                    <p>
+                        Ask me anything. I'll explain it step by step
+                        based on your learning preferences.
+                    </p>
+
+                    <div class="suggestion-list">
+
+                        <button type="button" class="suggestion-btn">
+                            Explain Python functions
+                        </button>
+
+                        <button type="button" class="suggestion-btn">
+                            What is Data Structures?
+                        </button>
+
+                        <button type="button" class="suggestion-btn">
+                            Explain Object Oriented Programming
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHAT INPUT -->
+
+            <div class="chat-composer">
+
+                <form id="askForm">
+
+                    {% csrf_token %}
+
+                    <div class="composer-box">
+
+                        <textarea
+                            id="questionInput"
+                            name="question"
+                            rows="1"
+                            maxlength="2000"
+                            placeholder="Ask anything..."
+                            required
+                        ></textarea>
+
+                        <div class="composer-bottom">
+
+                            <span class="composer-hint">
+                                AI Tutor can make mistakes.
+                                Verify important information.
+                            </span>
+
+                            <button
+                                type="submit"
+                                class="send-btn"
+                                id="askBtn"
+                                data-ask-url="{% url 'GetExplanation' %}"
+                                aria-label="Send message"
+                            >
+                                ↑
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         TAB 2: QUIZ
+    ====================================== -->
+
+    <section class="panel" id="panel-quiz">
+
         <div class="card">
-          <h3>Interactive Quiz</h3>
-          <p class="hint">Generate a quick multiple-choice quiz based on your sidebar preferences.</p>
-          <button class="btn-primary" id="quizBtn">Generate Quiz</button>
-          <div id="quizOutput"></div>
+
+            <h3>Interactive Quiz</h3>
+
+            <p>
+                Generate a quick multiple-choice quiz
+                based on your learning preferences.
+            </p>
+
+            <button class="btn btn-primary" id="quizBtn">
+                Generate Quiz
+            </button>
+
+            <div id="quizOutput"></div>
+
         </div>
-      </section>
+
+    </section>
 
 
-      <!-- Tab 3: Evaluate Your Answer -->
-      <section class="panel " id="panel-evaluate">
+    <!-- =====================================
+         TAB 3: ANSWER EVALUATION
+    ====================================== -->
+
+    <section class="panel" id="panel-evaluate">
 
         <div class="card evaluation-card">
 
-          <div class="evaluation-header">
-            <div class="evaluation-icon">✍️</div>
-            <div>
-              <h3>Evaluate Your Answer</h3>
-              <p class="hint">
-                Test your understanding and get personalized AI feedback.
-              </p>
-            </div>
-          </div>
+            <div class="evaluation-header">
 
-          <div class="evaluation-info">
-            <span>🎯 AI Answer Checker</span>
-            <span>📚 Personalized Feedback</span>
-            <span>🧠 Learning Memory</span>
-          </div>
+                <div class="evaluation-icon">✍️</div>
 
-          <form id="evaluationForm"
-                data-evaluate-url="{% url 'EvaluateAnswer' %}">
+                <div>
+                    <h3>Evaluate Your Answer</h3>
 
-            {% csrf_token %}
+                    <p>
+                        Test your understanding and get
+                        personalized AI feedback.
+                    </p>
+                </div>
 
-            <div class="evaluation-field">
-              <label for="evaluationQuestion">Your Question</label>
-              <textarea
-                id="evaluationQuestion"
-                name="question"
-                placeholder="Enter the question you want to answer..."
-                required
-              ></textarea>
             </div>
 
-            <div class="evaluation-field">
-              <label for="evaluationTopic">Topic</label>
-              <input
-                type="text"
-                id="evaluationTopic"
-                name="topic"
-                placeholder="e.g. Photosynthesis, Python Loops..."
-                required
-              >
+
+            <div class="evaluation-info">
+                <span>🎯 AI Answer Checker</span>
+                <span>📚 Personalized Feedback</span>
+                <span>🧠 Learning Memory</span>
             </div>
 
-            <div class="evaluation-field">
-              <label for="studentAnswer">Your Answer</label>
-              <textarea
-                id="studentAnswer"
-                name="student_answer"
-                placeholder="Write your answer here..."
-                required
-              ></textarea>
-            </div>
-      
-            <div class="evaluation-actions">
-              <button type="submit"
-                      class="btn-primary"
-                      id="evaluateBtn">
-                ✨ Evaluate My Answer
-              </button>
-            </div>
 
-          </form>
+            <form
+                id="evaluationForm"
+                data-evaluate-url="{% url 'EvaluateAnswer' %}"
+            >
 
-          <div class="output" id="evaluationOutput" hidden></div>
+                {% csrf_token %}
+
+                <div class="evaluation-field">
+
+                    <label for="evaluationQuestion">
+                        Your Question
+                    </label>
+
+                    <textarea
+                        id="evaluationQuestion"
+                        name="question"
+                        placeholder="Enter the question you want to answer..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="evaluation-field">
+
+                    <label for="evaluationTopic">
+                        Topic
+                    </label>
+
+                    <input
+                        type="text"
+                        id="evaluationTopic"
+                        name="topic"
+                        placeholder="e.g. Photosynthesis, Python Loops..."
+                        required
+                    >
+
+                </div>
+
+
+                <div class="evaluation-field">
+
+                    <label for="studentAnswer">
+                        Your Answer
+                    </label>
+
+                    <textarea
+                        id="studentAnswer"
+                        name="student_answer"
+                        placeholder="Write your answer here..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="evaluation-actions">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="evaluateBtn"
+                    >
+                        ✨ Evaluate My Answer
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <div class="output" id="evaluationOutput" hidden></div>
 
         </div>
 
-      </section>
+
+    </section>
+
+</section>
+
+{% endblock %}
 
 
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
 
+{% block extra_js %}
 
-      <footer class="footer">
-        Powered by AI • Your Personal Learning Assistant
-      </footer>
-    </main>
-  </div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
-  <!-- <script src="script.js"></script> -->
-  <script src="{% static 'Learning/script.js' %}"></script>
-</body>
-</html>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<script src="{% static 'Learning/Script.js' %}"></script>
+
+{% endblock %}

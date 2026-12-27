@@ -1,0 +1,1673 @@
+
+/* =========================================
+   1. STUDY BUDDY AI - DESIGN SYSTEM
+   Premium Dark + Light Theme
+========================================= */
+
+/* 1. DESIGN TOKENS */
+:root {
+    --font-main: 'Inter', sans-serif;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+
+    --sidebar-width: 260px;
+    --transition: 0.25s ease;
+
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* 2. DARK THEME */
+[data-theme="dark"] {
+    --bg-main: #11121D;
+    --bg-sidebar: #171827;
+    --bg-card: #1C1E30;
+    --bg-input: #25273B;
+
+    --border: #303249;
+
+    --text-primary: #F4F4FA;
+    --text-secondary: #A1A3B8;
+
+    --primary: #8B70F5;
+    --primary-hover: #7658E8;
+    --primary-soft: #302852;
+
+    --success: #35C98A;
+    --danger: #F16C79;
+    --warning: #F5B94C;
+
+    --shadow-card: 0 8px 30px rgba(0,0,0,0.20);
+}
+
+/* 3. LIGHT THEME */
+[data-theme="light"] {
+    --bg-main: #F5F6FC;
+    --bg-sidebar: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-input: #F0F1F8;
+
+    --border: #E5E6F0;
+
+    --text-primary: #202137;
+    --text-secondary: #777A91;
+
+    --primary: #7155DB;
+    --primary-hover: #5D42C5;
+    --primary-soft: #EEE9FF;
+
+    --success: #159D69;
+    --danger: #DC5264;
+    --warning: #D99A25;
+
+    --shadow-card: 0 8px 30px rgba(35,35,70,0.06);
+}
+
+/* 4. GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+
+/* =========================================
+   2. TYPOGRAPHY & COMMON COMPONENTS
+========================================= */
+
+/* TYPOGRAPHY */
+h1, h2, h3, h4 {
+    color: var(--text-primary);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+h3 {
+    font-size: 17px;
+}
+
+p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+small {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border-color: var(--border);
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary);
+}
+
+/* INPUT FIELDS */
+.input,
+.textarea,
+.select {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: var(--transition);
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* COMMON CARD */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-card);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* TEXT SELECTION */
+::selection {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+
+
+
+
+/* =========================================
+   3. MAIN APPLICATION LAYOUT
+========================================= */
+
+/* APP CONTAINER */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: var(--bg-main);
+}
+
+/* LEFT SIDEBAR */
+.sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    z-index: 100;
+}
+
+/* BRAND */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 10px 28px;
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 13px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* SIDEBAR NAVIGATION */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-label {
+    padding: 14px 12px 8px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    background: var(--bg-input);
+    color: var(--text-primary);
+}
+
+.nav-link.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    margin-left: var(--sidebar-width);
+    padding: 30px 36px;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.topbar-left {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.topbar-title {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.topbar-subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar-title {
+        font-size: 21px;
+    }
+}
+
+
+
+
+/* =========================================
+   4. HEADER PROFILE AND FOOTER
+========================================= */
+
+/* USER PROFILE */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.user-name {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* PAGE CONTENT */
+.page-content {
+    width: 100%;
+    min-height: calc(100vh - 150px);
+}
+
+/* FOOTER */
+.app-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+}
+
+.footer-left p,
+.footer-right {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-divider {
+    color: var(--primary);
+}
+
+/* MOBILE FOOTER */
+@media (max-width: 650px) {
+    .app-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+
+
+/* =========================================
+   5. LEARNING PREFERENCES
+========================================= */
+
+.learning-preferences {
+    margin-bottom: 24px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.preferences-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   6. TUTOR WORKSPACE AND TABS
+========================================= */
+
+.tutor-workspace {
+    width: 100%;
+}
+
+.tabs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+}
+
+.tab-btn {
+    padding: 11px 16px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tab-btn:hover {
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.panel {
+    display: none;
+    width: 100%;
+}
+
+.panel.active {
+    display: block;
+}
+
+
+/* =========================================
+  7. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    .preferences-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .preferences-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tabs {
+        gap: 5px;
+    }
+
+    .tab-btn {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+}
+
+
+
+/* =========================================
+   8. AI TUTOR CHAT INTERFACE
+========================================= */
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 650px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* CHAT HEADER */
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.chat-header h3 {
+    margin: 0;
+}
+
+.chat-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+}
+
+/* CHAT MESSAGES */
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 28px;
+}
+
+.welcome-screen {
+    max-width: 600px;
+    margin: 65px auto;
+    text-align: center;
+}
+
+.welcome-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 22px;
+    background: var(--primary-soft);
+    border-radius: 20px;
+    font-size: 30px;
+}
+
+.welcome-screen h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.welcome-screen p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* SUGGESTED QUESTIONS */
+
+.suggestion-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.suggestion-btn {
+    padding: 11px 15px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.suggestion-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* MESSAGE ROWS */
+
+.chat-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.chat-message.user {
+    justify-content: flex-end;
+}
+
+.message-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: var(--primary-soft);
+    border-radius: 50%;
+}
+
+.message-content {
+    max-width: 78%;
+    min-width: 0;
+}
+
+.message-bubble {
+    padding: 15px 18px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 4px 16px 16px 16px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.chat-message.user .message-bubble {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 16px 4px 16px 16px;
+}
+
+.message-bubble pre {
+    position: relative;
+    padding: 18px;
+    margin: 12px 0;
+    background: var(--bg-main);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+}
+
+.message-bubble code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+}
+
+.copy-btn {
+    padding: 5px 10px;
+    margin-top: 8px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* CHAT COMPOSER */
+
+.chat-composer {
+    padding: 18px 24px;
+    border-top: 1px solid var(--border);
+}
+
+.composer-box {
+    padding: 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.composer-box textarea {
+    width: 100%;
+    min-height: 42px;
+    max-height: 150px;
+    resize: none;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font: inherit;
+}
+
+.composer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.composer-hint {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.send-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 24px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.send-btn:hover {
+    filter: brightness(1.12);
+}
+
+.send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* TYPING INDICATOR */
+
+.typing-indicator {
+    display: flex;
+    gap: 5px;
+    width: fit-content;
+}
+
+.typing-indicator span {
+    width: 7px;
+    height: 7px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    animation: typing 1s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-5px);
+    }
+}
+
+.chat-error {
+    padding: 12px 16px;
+    margin-bottom: 15px;
+    color: var(--danger);
+    background: var(--bg-input);
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-md);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .chat-container {
+        height: 600px;
+    }
+
+    .chat-header,
+    .chat-composer {
+        padding: 14px;
+    }
+
+    .chat-messages {
+        padding: 16px;
+    }
+
+    .message-content {
+        max-width: 88%;
+    }
+
+    .welcome-screen {
+        margin: 35px auto;
+    }
+
+    .welcome-screen h2 {
+        font-size: 20px;
+    }
+
+    .composer-hint {
+        max-width: 180px;
+    }
+}
+
+
+
+/* =========================================
+   9. QUIZ AND EVALUATION
+========================================= */
+
+/* QUIZ CARD */
+
+#panel-quiz .card,
+.evaluation-card {
+    padding: 28px;
+}
+
+#panel-quiz h3,
+.evaluation-card h3 {
+    margin-bottom: 10px;
+}
+
+#panel-quiz p,
+.evaluation-header p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+#quizBtn {
+    margin-top: 18px;
+}
+
+#quizOutput {
+    margin-top: 24px;
+}
+
+
+/* EVALUATION HEADER */
+
+.evaluation-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.evaluation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background: var(--primary-soft);
+    border-radius: 14px;
+    font-size: 25px;
+}
+
+.evaluation-header h3 {
+    margin-bottom: 5px;
+}
+
+
+/* EVALUATION INFO */
+
+.evaluation-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.evaluation-info span {
+    padding: 8px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* EVALUATION FORM */
+
+#evaluationForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.evaluation-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.evaluation-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.evaluation-field textarea,
+.evaluation-field input {
+    width: 100%;
+    padding: 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font: inherit;
+    outline: none;
+    transition: var(--transition);
+}
+
+.evaluation-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.evaluation-field textarea:focus,
+.evaluation-field input:focus {
+    border-color: var(--primary);
+}
+
+.evaluation-actions {
+    margin-top: 5px;
+}
+
+#evaluateBtn {
+    min-width: 190px;
+}
+
+
+/* EVALUATION OUTPUT */
+
+.output {
+    margin-top: 25px;
+    padding: 22px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    line-height: 1.8;
+}
+
+.output h3 {
+    margin-bottom: 15px;
+}
+
+.output p {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+
+/* BUTTON LOADING STATES */
+
+#evaluateBtn:disabled,
+#quizBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Hidden used in javascript */
+.evaluation-result-card{
+    display: flex; 
+    flex-direction: column; 
+    gap: 14px;
+    line-height: 1.6;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    #panel-quiz .card,
+    .evaluation-card {
+        padding: 18px;
+    }
+
+    .evaluation-header {
+        align-items: flex-start;
+    }
+
+    .evaluation-info {
+        flex-direction: column;
+    }
+
+    #evaluateBtn {
+        width: 100%;
+    }
+}
+
+
+
+
+/* =========================================
+   10. DASHBOARD DESIGN
+========================================= */
+
+.dashboard-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.dashboard-welcome h2 {
+    margin-bottom: 8px;
+    font-size: 25px;
+}
+
+.dashboard-welcome p,
+.stat-card p,
+.progress-caption {
+    color: var(--text-secondary);
+}
+
+
+/* STATISTICS GRID */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+}
+
+.stat-card p {
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    font-size: 22px;
+}
+
+.stat-icon.purple {
+    background: rgba(139, 92, 246, .15);
+}
+
+.stat-icon.green {
+    background: rgba(34, 197, 94, .15);
+}
+
+.stat-icon.red {
+    background: rgba(239, 68, 68, .15);
+}
+
+.stat-icon.blue {
+    background: rgba(59, 130, 246, .15);
+}
+
+
+/* PERFORMANCE */
+
+.dashboard-progress {
+    padding: 25px;
+    margin-bottom: 24px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.dashboard-progress .section-heading h2 {
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    margin: 22px 0 12px;
+    overflow: hidden;
+    background: var(--bg-input);
+    border-radius: 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+.progress-caption {
+    font-size: 12px;
+}
+
+
+/* RECENT ACTIVITIES */
+
+.dashboard-activities {
+    padding: 25px;
+}
+
+.activity-count {
+    padding: 7px 12px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.activity-list {
+    margin-top: 20px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+.activity-item {
+    flex-wrap: wrap;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--bg-input);
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.correct-icon {
+    color: var(--success);
+}
+
+.incorrect-icon {
+    color: var(--danger);
+}
+
+.activity-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-details h4 {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.activity-details p,
+.activity-details small {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.activity-details p {
+    overflow-wrap: anywhere;
+}
+
+.activity-status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.activity-status.correct {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+}
+
+.activity-status.incorrect {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+.activity-status.outdated {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+}
+
+.status-correct {
+    color: var(--success);
+    background: rgba(34, 197, 94, .12);
+}
+
+.status-incorrect {
+    color: var(--danger);
+    background: rgba(239, 68, 68, .12);
+}
+
+
+/* EMPTY STATE */
+
+.empty-activities {
+    padding: 45px 15px;
+    text-align: center;
+}
+
+.empty-activities > div {
+    margin-bottom: 15px;
+    font-size: 35px;
+}
+
+.empty-activities h3 {
+    margin-bottom: 8px;
+}
+
+.empty-activities p {
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-welcome h2 {
+        font-size: 21px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .dashboard-progress,
+    .dashboard-activities {
+        padding: 18px;
+    }
+
+
+    .activity-status {
+        margin-left: 53px;
+    }
+}
+
+
+
+.memory-note {
+    font-size: 13px;
+    color: var(--text-secondary);
+    background: rgba(245, 158, 11, 0.08);
+    border-left: 3px solid #f59e0b;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin: 12px 0 20px;
+    line-height: 1.6;
+}
+
+
+
+
+/* Learning Progress Chart */
+
+.learning-progress {
+    margin-top: 25px;
+    padding: 24px;
+}
+
+.learning-progress h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.progress-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 25px;
+}
+
+.progress-item {
+    width: 100%;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.progress-label strong {
+    font-weight: 700;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--border-color);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #22c55e;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.incorrect-fill {
+    background: #ef4444;
+}
+
+
+
+
+
+
+/* ADAPTIVE LEARNING - IMPROVEMENT SECTION */
+
+.adaptive-section {
+    margin-top: 25px;
+    padding: 24px;
+}
+
+.adaptive-section h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.adaptive-description {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.adaptive-section .activity-item {
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--card-bg);
+    gap: 18px;
+}
+
+.adaptive-section .activity-info h4 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.adaptive-section .activity-info p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+}
+
+.adaptive-section .activity-status {
+    white-space: nowrap;
+    align-self: flex-start;
+}
+
+
+
+
+/* ADAPTIVE LEARNING - RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .adaptive-section .activity-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .adaptive-section .activity-status {
+        align-self: flex-start;
+    }
+
+    .learning-progress {
+        padding: 18px;
+    }
+
+    .progress-chart {
+        gap: 20px;
+    }
+}
+
+
+
+
+/* ADAPTIVE LEARNING - SUCCESS MESSAGE */
+
+.adaptive-empty {
+    text-align: center;
+    padding: 40px 20px;
+    border: 1px dashed var(--border-color);
+    border-radius: 14px;
+    background: rgba(34, 197, 94, 0.05);
+}
+
+.empty-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.adaptive-empty h4 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #22c55e;
+}
+
+.adaptive-empty p {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.adaptive-empty span {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+
+
+/* EXPERIENCE MEMORY PAGE */
+
+.memory-note {
+    margin: 14px 0 22px;
+}
+
+.dashboard-activities .activity-item {
+    padding: 22px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--card-bg);
+    gap: 20px;
+}
+
+.dashboard-activities .activity-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.dashboard-activities .activity-info h4 {
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.dashboard-activities .activity-info p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-activities .activity-info p strong {
+    color: var(--text-primary);
+}
+
+.dashboard-activities .activity-info small {
+    display: block;
+    margin-top: 14px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.dashboard-activities .activity-status {
+    flex-shrink: 0;
+    white-space: nowrap;
+    align-self: flex-start;
+}
+
+
+/* EXPERIENCE MEMORY - RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .dashboard-activities .activity-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px;
+    }
+
+    .dashboard-activities .activity-status {
+        align-self: flex-start;
+    }
+
+    .dashboard-activities .activity-info {
+        width: 100%;
+    }
+}
+
+
+/* EXPERIENCE MEMORY - EMPTY STATE */
+
+.memory-empty {
+    text-align: center;
+    padding: 40px 20px;
+    border: 1px dashed var(--border-color);
+    border-radius: 14px;
+    background: rgba(139, 92, 246, 0.05);
+}
+
+.memory-empty .empty-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.memory-empty h4 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #a78bfa;
+}
+
+.memory-empty p {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.memory-empty span {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+
+

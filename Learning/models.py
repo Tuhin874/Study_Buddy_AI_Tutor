@@ -52,6 +52,8 @@ class StudentExperience(models.Model):
 
     # Reusable lesson learned from this experience
     learning_lesson = models.TextField(blank=True)
+    # Whether this experience has been replaced by a newer correction
+    is_outdated = models.BooleanField(default=False)
 
     # Timestamp
     created_at = models.DateTimeField(auto_now_add=True)

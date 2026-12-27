@@ -3,10 +3,13 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 
 from .Agents.tutor_agent import ask_tutor
-
+from .models import StudentExperience
 
 def Home(request):
-    return render(request, 'Learning/Home.html',)
+    return render(request, 'Learning/Home.html')
+
+def Quiz(request):
+    return render(request,'Learning/Quiz.html')
 
 
 
@@ -117,3 +120,130 @@ def EvaluateAnswer(request):
             {"error": "Unable to evaluate your answer. Please try again."},
             status=500
         )
+
+
+
+
+
+# =========================================
+# DASHBOARD VIEW
+# =========================================
+
+def Dashboard(request):
+
+    student_id = "student_001"
+
+    experiences = StudentExperience.objects.filter(
+        student_id=student_id
+    )
+
+    total_attempts = experiences.count()
+
+    correct_answers = experiences.filter(
+        is_correct=True
+    ).count()
+
+    incorrect_answers = experiences.filter(
+        is_correct=False
+    ).count()
+
+    accuracy = (
+        round((correct_answers / total_attempts) * 100, 1)
+        if total_attempts > 0 else 0
+    )
+
+    recent_activities = experiences.order_by(
+        "-created_at"
+    )[:5]
+
+    context = {
+        "page_title": "Dashboard",
+        "page_subtitle": "Track your learning progress and performance.",
+        "total_attempts": total_attempts,
+        "correct_answers": correct_answers,
+        "incorrect_answers": incorrect_answers,
+        "accuracy": accuracy,
+        "recent_activities": recent_activities,
+    }
+
+    return render(
+        request,
+        "Learning/Dashboard.html",
+        context
+    )
+
+
+
+def Evaluation(request):
+    context = {
+        "page_title": "Evaluation",
+        "page_subtitle": "Understand your mistakes and improve your learning.",
+    }
+    return render(request, "Learning/Evaluation.html", context)
+
+
+def Adaptivelearning(request):
+    student_id = "student_001"
+
+    experiences = StudentExperience.objects.filter(
+        student_id=student_id
+    ).order_by("-created_at")
+
+    total_attempts = experiences.count()
+    correct_answers = experiences.filter(is_correct=True).count()
+    incorrect_answers = experiences.filter(is_correct=False).count()
+
+
+    accuracy = round(
+    (correct_answers / total_attempts) * 100, 1
+) if total_attempts > 0 else 0
+
+    incorrect_percentage = round(
+    (incorrect_answers / total_attempts) * 100, 1
+) if total_attempts > 0 else 0
+
+    active_mistakes = experiences.filter(
+        is_correct=False,
+        is_outdated=False
+    )
+
+    context = {
+        "page_title": "Adaptive Learning",
+        "page_subtitle": "Your AI tutor adapts to your learning needs.",
+        "total_attempts": total_attempts,
+        "correct_answers": correct_answers,
+        "incorrect_answers": incorrect_answers,
+        "active_mistakes": active_mistakes,
+        "accuracy": accuracy,
+        "incorrect_percentage": incorrect_percentage,
+    }
+
+    return render(request, "Learning/Adaptivelearning.html", context)
+
+
+
+
+def Experiencememory(request):
+    student_id = "student_001"
+
+    experiences = StudentExperience.objects.filter(
+        student_id=student_id
+    ).order_by("-created_at")
+
+    total_memories = experiences.count()
+    successful_memories = experiences.filter(is_correct=True).count()
+    incorrect_memories = experiences.filter(is_correct=False).count()
+    outdated_memories = experiences.filter(is_outdated=True).count()
+
+    context = {
+        "page_title": "Experience Memory",
+        "page_subtitle": "Explore what your AI tutor has learned from your experiences.",
+        "experiences": experiences,
+        "total_memories": total_memories,
+        "successful_memories": successful_memories,
+        "incorrect_memories": incorrect_memories,
+        "outdated_memories": outdated_memories,
+    }
+
+    return render(request, "Learning/Experiencememory.html", context)
+
