@@ -1,0 +1,147 @@
+
+{% extends 'Layout/layout.html' %}
+{% load static %}
+
+{% block title %}Dashboard | Study Buddy{% endblock %}
+
+{% block content %}
+
+<!-- WELCOME SECTION -->
+<section class="dashboard-welcome">
+    <div>
+        <h2>Welcome back, Student! 👋</h2>
+        <p>Here's an overview of your learning journey.</p>
+    </div>
+    <a href="{% url 'Home' %}" class="btn btn-primary">
+        + Continue Learning
+    </a>
+</section>
+
+
+<!-- STATISTICS -->
+<section class="dashboard-stats">
+
+    <div class="card stat-card">
+        <div class="stat-icon purple">📚</div>
+        <div>
+            <p>Total Attempts</p>
+            <h2>{{ total_attempts }}</h2>
+        </div>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon green">✓</div>
+        <div>
+            <p>Correct Answers</p>
+            <h2>{{ correct_answers }}</h2>
+        </div>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon red">✕</div>
+        <div>
+            <p>Incorrect Answers</p>
+            <h2>{{ incorrect_answers }}</h2>
+        </div>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon blue">🎯</div>
+        <div>
+            <p>Accuracy</p>
+            <h2>{{ accuracy }}%</h2>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ACCURACY SECTION -->
+<section class="card dashboard-progress">
+
+    <div class="section-heading">
+        <div>
+            <h3>Learning Performance</h3>
+            <p>Your overall answer accuracy.</p>
+        </div>
+        <h2>{{ accuracy }}%</h2>
+    </div>
+
+    <div class="progress-fill"
+         data-progress="{{ accuracy }}">
+    </div>
+
+    <p class="progress-caption">
+        {{ correct_answers }} correct out of {{ total_attempts }} attempts.
+    </p>
+
+</section>
+
+
+<!-- RECENT ACTIVITIES -->
+<section class="card dashboard-activities">
+
+    <div class="section-heading">
+        <div>
+            <h3>Recent Learning Activities</h3>
+            <p>Your latest evaluated answers.</p>
+        </div>
+        <span class="activity-count">
+            {{ total_attempts }} Total
+        </span>
+    </div>
+
+    {% if recent_activities %}
+
+        <div class="activity-list">
+
+            {% for activity in recent_activities %}
+
+                <div class="activity-item">
+
+                    <div class="activity-icon">
+                        {% if activity.is_correct %}
+                            <span class="correct-icon">✓</span>
+                        {% else %}
+                            <span class="incorrect-icon">✕</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="activity-details">
+                        <h4>{{ activity.topic }}</h4>
+                        <p>{{ activity.question|truncatechars:100 }}</p>
+                        <small>{{ activity.created_at|date:"d M Y, h:i A" }}</small>
+                    </div>
+
+                    <span class="activity-status
+                        {% if activity.is_correct %}status-correct
+                        {% else %}status-incorrect{% endif %}">
+                        {% if activity.is_correct %}
+                            Correct
+                        {% else %}
+                            Incorrect
+                        {% endif %}
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-activities">
+            <div>📖</div>
+            <h3>No learning activity yet</h3>
+            <p>Evaluate your first answer to start tracking your progress.</p>
+            <a href="{% url 'Home' %}" class="btn btn-primary">
+                Start Learning
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

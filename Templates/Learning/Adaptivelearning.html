@@ -1,0 +1,144 @@
+
+{% extends 'Layout/layout.html' %}
+
+{% block title %}{{page_title}} | Study Buddy AI{% endblock %}
+
+{% block content %}
+
+<!-- Page Heading -->
+<div class="dashboard-welcome">
+    <h2>Your {{page_title}} Journey 🧠</h2>
+    <p>
+        Study Buddy AI learns from your previous answers
+        and adapts its teaching strategy.
+    </p>
+</div>
+
+
+<!-- Learning Statistics -->
+<div class="dashboard-stats">
+
+    <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <p>Total Attempts</p>
+        <h2>{{ total_attempts }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">✓</div>
+        <p>Correct Answers</p>
+        <h2>{{ correct_answers }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">✕</div>
+        <p>Incorrect Answers</p>
+        <h2>{{ incorrect_answers }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <p>Learning Accuracy</p>
+        <h2>{{ accuracy }}%</h2>
+    </div>
+    
+</div>
+
+
+
+<!-- Learning Progress Chart -->
+<div class="card learning-progress">
+
+    <h3>Learning Progress 📈</h3>
+
+    <p class="adaptive-description">
+        Overview of your correct and incorrect answers.
+    </p>
+
+    <div class="progress-chart">
+
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>Correct Answers</span>
+                <strong>{{ accuracy }}%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill"
+                     data-progress="{{ accuracy }}">
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>Incorrect Answers</span>
+                <strong>{{ incorrect_percentage }}%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill incorrect-fill"
+                     data-progress="{{ incorrect_percentage }}">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+<!-- Areas for Improvement -->
+<div class="card dashboard-activities adaptive-section">
+
+    <h3>Areas That Need Improvement 🧠</h3>
+
+    <p class="adaptive-description">
+        These are mistakes your AI tutor is still helping you improve.
+    </p>
+
+    {% for experience in active_mistakes %}
+
+        <div class="activity-item">
+
+            <div class="activity-info">
+                <h4>{{ experience.topic }}</h4>
+
+                <p>
+                    <strong>Question:</strong>
+                    {{ experience.question }}
+                </p>
+
+                <p>
+                    <strong>Your mistake:</strong>
+                    {{ experience.mistake_type|default:"Not classified" }}
+                </p>
+
+                <p>
+                    <strong>Lesson:</strong>
+                    {{ experience.learning_lesson|default:"No lesson available" }}
+                </p>
+            </div>
+
+            <span class="activity-status incorrect">
+                Needs Practice
+            </span>
+
+        </div>
+
+    {% empty %}
+        <div class="adaptive-empty">
+            <div class="empty-icon">🎉</div>
+            <h4>You're doing great!</h4>
+            <p>No active mistakes to improve right now.</p>
+            <span>Keep learning and building your knowledge!</span>
+        </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

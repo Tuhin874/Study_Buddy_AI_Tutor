@@ -1,0 +1,121 @@
+{% extends 'Layout/layout.html' %}
+
+{% block title %}Experience Memory | Study Buddy AI{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-welcome">
+    <h2>Experience Memory 💾</h2>
+    <p>Explore the knowledge Study Buddy AI has gained from your previous learning experiences.</p>
+</div>
+
+<div class="dashboard-stats">
+    <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <p>Total Memories</p>
+        <h2>{{ total_memories }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">✓</div>
+        <p>Successful Experiences</p>
+        <h2>{{ successful_memories }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">✕</div>
+        <p>Incorrect Experiences</p>
+        <h2>{{ incorrect_memories }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🕒</div>
+        <p>Outdated Memories</p>
+        <h2>{{ outdated_memories }}</h2>
+    </div>
+</div>
+
+<div class="card dashboard-activities">
+
+    <h3>Stored Learning Experiences</h3>
+    <p class="memory-note">
+        Outdated memories are previous incorrect attempts that were
+        later corrected. They are kept as learning history.
+    </p>
+
+    {% for experience in experiences %}
+
+        <div class="activity-item">
+
+            <div class="activity-info">
+
+                <h4>{{ experience.topic }}</h4>
+
+                <p>
+                    <strong>Your question:</strong>
+                    {{ experience.question }}
+                </p>
+
+                <p>
+                    <strong>Your answer:</strong>
+                    {{ experience.student_answer }}
+                </p>
+
+                <p>
+                    <strong>Correct answer:</strong>
+                    {{ experience.correct_answer }}
+                </p>
+
+                {% if experience.mistake_type %}
+                    <p>
+                        <strong>Mistake:</strong>
+                        {{ experience.mistake_type }}
+                    </p>
+                {% endif %}
+
+                {% if experience.learning_lesson %}
+                    <p>
+                        <strong>Lesson learned:</strong>
+                        {{ experience.learning_lesson }}
+                    </p>
+                {% endif %}
+
+                <small>{{ experience.created_at }}</small>
+
+            </div>
+
+
+            <span class="activity-status
+                {% if experience.is_outdated %}
+                    outdated
+                {% elif experience.is_correct %}
+                    correct
+                {% else %}
+                    incorrect
+                {% endif %}">
+            
+                {% if experience.is_outdated %}
+                    Outdated
+                {% elif experience.is_correct %}
+                    Successful
+                {% else %}
+                    Incorrect
+                {% endif %}
+            </span>            
+
+
+
+        </div>
+
+    {% empty %}
+        <div class="memory-empty">
+            <div class="empty-icon">💾</div>
+            <h4>No memories yet</h4>
+            <p>Your learning experiences will appear here.</p>
+            <span>Start learning with Study Buddy AI to build your memory.</span>
+        </div>
+    
+    </div>
+    {% endfor %}
+
+{% endblock %}

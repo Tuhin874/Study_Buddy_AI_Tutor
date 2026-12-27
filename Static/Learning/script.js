@@ -1,5 +1,5 @@
 // =========================================
-// 1. GLOBAL ELEMENTS
+//  GLOBAL ELEMENTS
 // =========================================
 
 const html = document.documentElement;
@@ -12,7 +12,7 @@ const panels = document.querySelectorAll('.panel');
 
 
 // =========================================
-// 2. CHAT ELEMENTS
+//  CHAT ELEMENTS
 // =========================================
 
 const askForm = document.getElementById("askForm");
@@ -23,51 +23,9 @@ const welcomeScreen = document.getElementById("welcomeScreen");
 const newChatBtn = document.getElementById("newChatBtn");
 
 
-// =========================================
-// 3. THEME SWITCHER
-// =========================================
-
-styleButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        html.dataset.style = button.dataset.setStyle;
-
-        styleButtons.forEach(btn => btn.classList.remove("active"));
-        button.classList.add("active");
-    });
-});
-
 
 // =========================================
-// 4. DARK / LIGHT MODE
-// =========================================
-
-if (modeToggle) {
-    modeToggle.addEventListener("click", () => {
-
-        const currentTheme = html.dataset.theme;
-        const newTheme = currentTheme === "dark" ? "light" : "dark";
-
-        html.dataset.theme = newTheme;
-
-        modeToggle.textContent =
-            newTheme === "dark" ? "🌙 Dark" : "☀️ Light";
-    });
-}
-
-
-// =========================================
-// 5. MOBILE SIDEBAR
-// =========================================
-
-if (mobileToggle && sidebar) {
-    mobileToggle.addEventListener("click", () => {
-        sidebar.classList.toggle("open");
-    });
-}
-
-
-// =========================================
-// 6. TAB SWITCHING
+// 1. TAB SWITCHING
 // =========================================
 
 tabButtons.forEach(button => {
@@ -106,7 +64,7 @@ function addChatMessage(message, sender) {
 
     const avatar = document.createElement("div");
     avatar.className = "message-avatar";
-    avatar.textContent = sender === "user" ? "👤" : "🎓";
+    avatar.textContent = sender === "user" ? "👤" : "🤖";
 
     const content = document.createElement("div");
     content.className = "message-content";
@@ -184,7 +142,7 @@ function showTypingIndicator() {
     wrapper.id = "typingIndicator";
 
     wrapper.innerHTML = `
-        <div class="message-avatar">🎓</div>
+        <div class="message-avatar">🤖</div>
         <div class="message-content">
             <div class="message-bubble typing-indicator">
                 <span></span><span></span><span></span>
@@ -340,94 +298,3 @@ newChatBtn?.addEventListener("click", () => {
 
 
 
-/* =========================================
-   6. AI ANSWER EVALUATION
-   ========================================= */
-
-const evaluationForm = document.getElementById('evaluationForm');
-const evaluationOutput = document.getElementById('evaluationOutput');
-const evaluateBtn = document.getElementById('evaluateBtn');
-
-evaluationForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-
-  const question = document.getElementById('evaluationQuestion').value.trim();
-  const topic = document.getElementById('evaluationTopic').value.trim();
-  const studentAnswer = document.getElementById('studentAnswer').value.trim();
-  const subject = document.getElementById('subject').value;
-
-  if (!question || !topic || !studentAnswer) {
-    alert('Please fill in all fields.');
-    return;
-  }
-
-  const formData = new FormData(evaluationForm);
-  formData.set('subject', subject);
-
-  const csrfToken = evaluationForm.querySelector(
-    '[name=csrfmiddlewaretoken]'
-  ).value;
-
-  evaluationOutput.hidden = false;
-  evaluationOutput.textContent = 'Evaluating your answer...';
-  evaluateBtn.disabled = true;
-  evaluateBtn.textContent = 'Evaluating...';
-
-  try {
-    const response = await fetch(evaluationForm.dataset.evaluateUrl, {
-      method: 'POST',
-      headers: {
-        'X-CSRFToken': csrfToken
-      },
-      body: formData
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error || 'Evaluation failed.');
-    }
-
-    // Safely display the AI response
-    evaluationOutput.innerHTML = '';
-
-    const resultBox = document.createElement('div');
-
-    const heading = document.createElement('h3');
-    heading.textContent = result.is_correct
-      ? '✅ Correct Answer!'
-      : '❌ Needs Improvement';
-
-    resultBox.appendChild(heading);
-
-    const fields = [
-      ['Correct Answer', result.correct_answer],
-      ['Mistake Type', result.mistake_type || 'None'],
-      ['Lesson Learned', result.learning_lesson],
-      ['AI Feedback', result.feedback]
-    ];
-
-    fields.forEach(([label, value]) => {
-      const paragraph = document.createElement('p');
-      const strong = document.createElement('strong');
-
-      strong.textContent = label + ': ';
-      paragraph.appendChild(strong);
-      paragraph.appendChild(
-        document.createTextNode(value || 'Not available')
-      );
-
-      resultBox.appendChild(paragraph);
-    });
-
-    evaluationOutput.appendChild(resultBox);
-
-  } catch (error) {
-    evaluationOutput.textContent = error.message;
-    console.error('Evaluation error:', error);
-
-  } finally {
-    evaluateBtn.disabled = false;
-    evaluateBtn.textContent = 'Evaluate My Answer';
-  }
-});

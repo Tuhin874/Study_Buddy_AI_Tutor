@@ -1,19 +1,36 @@
+<!-- TOP HEADER -->
 <header class="topbar">
-    <div class="brand">
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">☰</button>
-        <h1>🎓 AI-Powered Tutor & Quiz App</h1>
+
+    <!-- LEFT: PAGE INFORMATION -->
+    <div class="topbar-left">
+
+        <h1 class="topbar-title">
+            {{ page_title|default:"Study Buddy AI" }}
+        </h1>
+
+        <p class="topbar-subtitle">
+            {{ page_subtitle|default:"Your personal AI learning companion" }}
+        </p>
+
     </div>
-    
-    <div class="controls">
-        <!-- Style Switcher: Pro vs Mario -->
-        <div class="pill-group" role="group" aria-label="Theme Style">
-            <button class="pill-btn active" data-set-style="pro">Pro</button>
-            <button class="pill-btn" data-set-style="mario">Mario</button>
-        </div>
-    
-        <!-- Mode Toggle: Light vs Dark -->
-        <button class="pill-btn active" id="modeToggle" aria-label="Toggle Light/Dark Mode">
-            🌙 Dark
+
+    <!-- RIGHT: HEADER ACTIONS -->
+    <div class="topbar-actions">
+
+        <button
+            type="button"
+            class="btn btn-secondary"
+            id="themeToggle"
+            aria-label="Toggle dark and light theme"
+        >
+            <span id="themeIcon">☀️</span>
         </button>
+
+        <div class="user-profile">
+            <div class="user-avatar">🎓</div>
+            <span class="user-name">Student</span>
+        </div>
+
     </div>
+
 </header>

@@ -1,43 +1,111 @@
-{%load static%}
+
+{% load static %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
+
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Study Buddy</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="{% static 'Learning/style.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Study Buddy AI{% endblock %}
+    </title>
+
+    <!-- NEW DESIGN SYSTEM -->
+    <link rel="stylesheet" href="{% static 'Learning/Design.css' %}">
+
+    <!-- PAGE SPECIFIC CSS -->
+    {% block extra_css %}{% endblock %}
 </head>
+
 <body>
-    {% include 'Layout/Bglayer.html' %}
 
-    <div class="app-shell">
-        {%block sidebar%}
-        {% include 'Layout/Sidebar.html' %}
-        {%endblock%}
-        
-        <!-- Main Content -->
-        <main class="main">
-            {% block header %}
-            {% include 'Layout/Header.html' %}
-            {% endblock %}
-            
-            {% block tabs %}
-            {% include 'Layout/Tabs.html' %}
-            {% endblock %}
-            
-            {% block footer %}
-            {% include 'Layout/Footer.html' %}
-            {% endblock %}
-        </main>
+<div class="app-layout">
 
-    </div>
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
 
-    <script src="{% static 'Learning/script.js' %}"></script>
+        <!-- BRAND -->
+        <div class="sidebar-brand">
+
+            <div class="brand-logo">🤖</div>
+
+            <div class="brand-name">
+                Study Buddy AI
+            </div>
+
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="sidebar-nav">
+
+            <div class="nav-label">Learning</div>
+
+            <a href="{% url 'Home' %}"
+               class="nav-link {% if request.resolver_match.url_name == 'Home' %}active{% endif %}">
+                <span>💬</span>
+                <span>AI Tutor</span>
+            </a>
+
+            <a href="{% url 'Dashboard' %}"
+               class="nav-link {% if request.resolver_match.url_name == 'Dashboard' %}active{% endif %}">
+                <span>📊</span>
+                <span>Dashboard</span>
+            </a>
+
+            <div class="nav-label">Personal Growth</div>
+
+            <a href="{% url 'Evaluation' %}" class="nav-link {% if request.resolver_match.url_name == 'Evaluation' %}active{% endif %}">
+                <span>📝</span><span>Evaluation</span>
+            </a>
+
+            <a href="{% url 'Adaptivelearning' %}" class="nav-link {% if request.resolver_match.url_name == 'AdaptiveLearning' %}active{% endif %}">
+                <span>🧠</span><span>Adaptive Learning</span>
+            </a>
+
+            <a href="{% url 'Experiencememory' %}" class="nav-link {% if request.resolver_match.url_name == 'ExperienceMemory' %}active{% endif %}">
+                <span>💾</span><span>Experience Memory</span>
+            </a>
+
+            <div class="nav-label">Preferences</div>
+
+            <a href="#" class="nav-link">
+                <span>⚙️</span>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        {% include 'Layout/Header.html' %}
+
+        <!-- INDIVIDUAL PAGE CONTENT -->
+        <section class="page-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+        <!-- FOOTER -->
+        {% include 'Layout/Footer.html' %}
+
+    </main>
+
+</div>
+
+
+<script src="{% static 'Learning/Design.js' %}"></script>
+
+<!-- PAGE SPECIFIC JAVASCRIPT -->
+{% block extra_js %}{% endblock %}
+
 </body>
 </html>
