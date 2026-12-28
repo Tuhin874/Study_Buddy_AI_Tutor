@@ -64,7 +64,7 @@ ROOT_URLCONF = 'Base.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],  # Specify the templates directory for adding templates files. write by Tuhin 
+        'DIRS': [BASE_DIR / 'Templates'],  # Specify the templates directory for adding templates files. write by Tuhin 
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
