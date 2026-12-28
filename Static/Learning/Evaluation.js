@@ -1,6 +1,23 @@
 /* =========================================
    1. AI ANSWER EVALUATION
    ========================================= */
+console.log("Evaluation.js is running!");
+function decodeHtmlEntities(text) {
+    const textarea = document.createElement('textarea');
+    let decoded = text;
+
+    for (let i = 0; i < 5; i++) {
+        textarea.innerHTML = decoded;
+
+        if (textarea.value === decoded) {
+            break;
+        }
+
+        decoded = textarea.value;
+    }
+
+    return decoded;
+}
 
 const evaluationForm = document.getElementById('evaluationForm');
 
@@ -47,6 +64,7 @@ if (evaluationForm) {
       });
 
       const result = await response.json();
+      console.log("RAW EVALUATION RESULT:", result);
 
       if (!response.ok) {
         throw new Error(result.error || 'Evaluation failed.');
@@ -79,7 +97,9 @@ if (evaluationForm) {
         strong.textContent = label + ': ';
         paragraph.appendChild(strong);
         paragraph.appendChild(
-          document.createTextNode(value || 'Not available')
+          document.createTextNode(
+                value ? decodeHtmlEntities(value) : 'Not available'
+          )
         );
 
         resultBox.appendChild(paragraph);

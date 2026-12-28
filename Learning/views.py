@@ -17,7 +17,7 @@ def Quiz(request):
 
 
 # =========================================
-# ASK A QUESTION - DJANGO VIEW
+# ASK A QUESTION
 # =========================================
 
 @require_POST
