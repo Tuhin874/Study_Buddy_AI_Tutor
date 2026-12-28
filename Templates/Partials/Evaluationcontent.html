@@ -1,0 +1,64 @@
+<!-- ANSWER EVALUATION -->
+
+<div class="dashboard-welcome">
+    <h2>Evaluate Your Knowledge 📝</h2>
+    <p>Test your understanding and learn from your mistakes.</p>
+</div>
+
+<div class="card evaluation-card">
+
+    <h3>Submit Your Answer</h3>
+    <p>Enter a question and your answer. Our AI tutor will evaluate it.</p>
+
+    <form id="evaluationForm"
+          data-evaluate-url="{% url 'EvaluateAnswer' %}">
+
+        {% csrf_token %}
+
+        <div class="field">
+            <label for="evalSubject">Subject</label>
+            <input
+                type="text"
+                id="evalSubject"
+                class="input"
+                placeholder="e.g. Programming"
+                required>
+        </div>
+
+        <div class="field">
+            <label for="evalTopic">Topic</label>
+            <input
+                type="text"
+                id="evalTopic"
+                class="input"
+                placeholder="e.g. Python Functions"
+                required>
+        </div>
+
+        <div class="field">
+            <label for="evalQuestion">Question</label>
+            <textarea
+                id="evalQuestion"
+                class="textarea"
+                placeholder="Enter the question..."
+                required></textarea>
+        </div>
+
+        <div class="field">
+            <label for="evalAnswer">Your Answer</label>
+            <textarea
+                id="evalAnswer"
+                class="textarea"
+                placeholder="Write your answer..."
+                required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Evaluate My Answer
+        </button>
+
+    </form>
+
+    <div id="evaluationResult"></div>
+
+</div>

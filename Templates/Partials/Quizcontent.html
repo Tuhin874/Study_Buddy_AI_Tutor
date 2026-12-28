@@ -1,0 +1,38 @@
+    <!-- FOR SECTION PRESENTATION  -->
+
+<!-- QUIZ -->
+
+
+<div class="card quiz-card"
+     id="quizContainer"
+     data-generate-url="{% url 'Generatequiz' %}">
+
+    <h3>Interactive Quiz 📝</h3>
+
+    <p>
+        Generate a multiple-choice quiz based on your learning preferences.
+    </p>
+
+    <div class="quiz-controls">
+        {% csrf_token %}
+        <label for="quizTopic">Quiz Topic</label>
+        <input
+            type="text"
+            id="quizTopic"
+            placeholder="e.g. Python, Django, Mathematics"
+        >
+
+        <label for="quizCount">Number of Questions</label>
+        <select id="quizCount">
+            <option value="5">5 Questions</option>
+            <option value="10">10 Questions</option>
+        </select>
+
+        <button class="btn btn-primary" id="quizBtn">
+            Generate Quiz
+        </button>
+    </div>
+
+    <div id="quizOutput"></div>
+
+</div>

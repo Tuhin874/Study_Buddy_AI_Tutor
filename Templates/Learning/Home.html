@@ -9,73 +9,11 @@
 
 {% block content %}
 
-<!-- =========================================
-     LEARNING PREFERENCES
-========================================= -->
 
+
+<!-- LEARNING PREFERENCES -->
 <section class="card learning-preferences">
-
-    <div class="section-heading">
-        <div>
-            <h3>Learning Preferences</h3>
-            <p>Customize how your AI tutor teaches you.</p>
-        </div>
-    </div>
-
-    <div class="preferences-grid">
-
-        <div class="field">
-            <label for="subject">Subject</label>
-            <select id="subject" class="select">
-                <option value="Programming">Programming</option>
-                <option value="Mathematics">Mathematics</option>
-                <option value="Data Structures">Data Structures</option>
-                <option value="Computer Science">Computer Science</option>
-                <option value="Physics">Physics</option>
-                <option value="Chemistry">Chemistry</option>
-                <option value="Biology">Biology</option>
-            </select>
-        </div>
-
-        <div class="field">
-            <label for="level">Learning Level</label>
-            <select id="level" class="select">
-                <option value="Beginner">Beginner</option>
-                <option value="Intermediate">Intermediate</option>
-                <option value="Advanced">Advanced</option>
-            </select>
-        </div>
-
-        <div class="field">
-            <label for="style">Learning Style</label>
-            <select id="style" class="select">
-                <option value="Visual">Visual</option>
-                <option value="Practical">Practical / Examples</option>
-                <option value="Conceptual">Conceptual / Deep Dive</option>
-            </select>
-        </div>
-
-        <div class="field">
-            <label for="language">Preferred Language</label>
-            <select id="language" class="select">
-                <option value="English">English</option>
-                <option value="Hindi">Hindi</option>
-                <option value="Bengali">Bengali</option>
-                <option value="Spanish">Spanish</option>
-            </select>
-        </div>
-
-        <div class="field">
-            <label for="background">Background Knowledge</label>
-            <select id="background" class="select">
-                <option value="Beginner">Beginner</option>
-                <option value="Some Experience">Some Experience</option>
-                <option value="Experienced">Experienced</option>
-            </select>
-        </div>
-
-    </div>
-
+    {% include 'Partials/Homeprefe.html'%}
 </section>
 
 
@@ -86,276 +24,24 @@
 <section class="tutor-workspace">
 
     <!-- TABS -->
-
-    <nav class="tabs" role="tablist">
-
-        <button class="tab-btn active"
-                data-tab="ask"
-                role="tab">
-            💬 Ask a Question
-        </button>
-
-        <button class="tab-btn"
-                data-tab="quiz"
-                role="tab">
-            📝 Take a Quiz
-        </button>
-
-        <button class="tab-btn"
-                data-tab="evaluate"
-                role="tab">
-            ✍️ Evaluate Answer
-        </button>
-
-    </nav>
+    {% include 'Partials/Hometabs.html'%}
 
 
-    <!-- =====================================
-         TAB 1: AI TUTOR CHAT
-    ====================================== -->
-
+    <!-- AI TUTOR -->
     <section class="panel active" id="panel-ask">
-
-        <div class="chat-container">
-
-            <div class="chat-header">
-
-                <div>
-                    <h3>AI Tutor</h3>
-
-                    <p class="chat-status">
-                        <span class="status-dot"></span>
-                        Your personal learning assistant
-                    </p>
-                </div>
-
-                <button type="button"
-                        class="btn btn-secondary"
-                        id="newChatBtn">
-                    + New Chat
-                </button>
-
-            </div>
-
-
-            <!-- CHAT MESSAGES -->
-
-            <div class="chat-messages" id="chatMessages">
-
-                <div class="welcome-screen" id="welcomeScreen">
-
-                    <div class="welcome-icon">🤖</div>
-
-                    <h2>What would you like to learn today?</h2>
-
-                    <p>
-                        Ask me anything. I'll explain it step by step
-                        based on your learning preferences.
-                    </p>
-
-                    <div class="suggestion-list">
-
-                        <button type="button" class="suggestion-btn">
-                            Explain Python functions
-                        </button>
-
-                        <button type="button" class="suggestion-btn">
-                            What is Data Structures?
-                        </button>
-
-                        <button type="button" class="suggestion-btn">
-                            Explain Object Oriented Programming
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- CHAT INPUT -->
-
-            <div class="chat-composer">
-
-                <form id="askForm">
-
-                    {% csrf_token %}
-
-                    <div class="composer-box">
-
-                        <textarea
-                            id="questionInput"
-                            name="question"
-                            rows="1"
-                            maxlength="2000"
-                            placeholder="Ask anything..."
-                            required
-                        ></textarea>
-
-                        <div class="composer-bottom">
-
-                            <span class="composer-hint">
-                                AI Tutor can make mistakes.
-                                Verify important information.
-                            </span>
-
-                            <button
-                                type="submit"
-                                class="send-btn"
-                                id="askBtn"
-                                data-ask-url="{% url 'GetExplanation' %}"
-                                aria-label="Send message"
-                            >
-                                ↑
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </form>
-
-            </div>
-
-        </div>
-
+        {% include 'Partials/HometutorChat.html'%}
     </section>
 
 
-    <!-- =====================================
-         TAB 2: QUIZ
-    ====================================== -->
-
+    <!-- QUIZ -->
     <section class="panel" id="panel-quiz">
-
-        <div class="card">
-
-            <h3>Interactive Quiz</h3>
-
-            <p>
-                Generate a quick multiple-choice quiz
-                based on your learning preferences.
-            </p>
-
-            <button class="btn btn-primary" id="quizBtn">
-                Generate Quiz
-            </button>
-
-            <div id="quizOutput"></div>
-
-        </div>
-
+        {% include 'Partials/Quizcontent.html' %}
     </section>
 
 
-    <!-- =====================================
-         TAB 3: ANSWER EVALUATION
-    ====================================== -->
-
+    <!-- ANSWER EVALUATION -->
     <section class="panel" id="panel-evaluate">
-
-        <div class="card evaluation-card">
-
-            <div class="evaluation-header">
-
-                <div class="evaluation-icon">✍️</div>
-
-                <div>
-                    <h3>Evaluate Your Answer</h3>
-
-                    <p>
-                        Test your understanding and get
-                        personalized AI feedback.
-                    </p>
-                </div>
-
-            </div>
-
-
-            <div class="evaluation-info">
-                <span>🎯 AI Answer Checker</span>
-                <span>📚 Personalized Feedback</span>
-                <span>🧠 Learning Memory</span>
-            </div>
-
-
-            <form
-                id="evaluationForm"
-                data-evaluate-url="{% url 'EvaluateAnswer' %}"
-            >
-
-                {% csrf_token %}
-
-                <div class="evaluation-field">
-
-                    <label for="evaluationQuestion">
-                        Your Question
-                    </label>
-
-                    <textarea
-                        id="evaluationQuestion"
-                        name="question"
-                        placeholder="Enter the question you want to answer..."
-                        required
-                    ></textarea>
-
-                </div>
-
-
-                <div class="evaluation-field">
-
-                    <label for="evaluationTopic">
-                        Topic
-                    </label>
-
-                    <input
-                        type="text"
-                        id="evaluationTopic"
-                        name="topic"
-                        placeholder="e.g. Photosynthesis, Python Loops..."
-                        required
-                    >
-
-                </div>
-
-
-                <div class="evaluation-field">
-
-                    <label for="studentAnswer">
-                        Your Answer
-                    </label>
-
-                    <textarea
-                        id="studentAnswer"
-                        name="student_answer"
-                        placeholder="Write your answer here..."
-                        required
-                    ></textarea>
-
-                </div>
-
-
-                <div class="evaluation-actions">
-
-                    <button
-                        type="submit"
-                        class="btn btn-primary"
-                        id="evaluateBtn"
-                    >
-                        ✨ Evaluate My Answer
-                    </button>
-
-                </div>
-
-            </form>
-
-
-            <div class="output" id="evaluationOutput" hidden></div>
-
-        </div>
-
-
+        {% include 'Partials/Evaluationcontent.html' %}
     </section>
 
 </section>
@@ -363,9 +49,7 @@
 {% endblock %}
 
 
-<!-- =========================================
-     JAVASCRIPT
-========================================= -->
+<!--JAVASCRIPT-->
 
 {% block extra_js %}
 
@@ -374,5 +58,13 @@
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
 <script src="{% static 'Learning/Script.js' %}"></script>
+
+
+<script src="{% static 'Learning/Evaluation.js' %}"></script>
+
+
+<script src="{% static 'Learning/Quiz.js' %}"></script>
+
+
 
 {% endblock %}
