@@ -8,10 +8,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const quizTopic = document.getElementById("quizTopic");
     const quizCount = document.getElementById("quizCount");
     const quizOutput = document.getElementById("quizOutput");
+
     const quizContainer = document.getElementById("quizContainer");
+
+
     const learningStyle = document.getElementById("style");
     const Preflanguage = document.getElementById("language");
     const Learninglevel = document.getElementById("level");
+    
 
 
     if (!quizBtn || !quizContainer) return;
@@ -34,6 +38,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const csrfToken = document.querySelector(
             '[name=csrfmiddlewaretoken]'
         )?.value;
+        
+        if (!csrfToken) {
+            console.error("CSRF token not found.");
+        }
 
         if (!csrfToken) {
             quizOutput.innerHTML =
@@ -89,6 +97,9 @@ document.addEventListener("DOMContentLoaded", function () {
 function displayQuiz(questions) {
 
     const quizOutput = document.getElementById("quizOutput");
+    const quizContainer = document.getElementById("quizContainer");
+    const submitUrl = quizContainer.dataset.submitUrl;
+    const quizTopic = document.getElementById("quizTopic");
 
     quizOutput.innerHTML = "";
 
@@ -143,6 +154,22 @@ function displayQuiz(questions) {
             event.preventDefault();
     
             let score = 0;
+
+            const submittedAnswers = [];
+            
+            questions.forEach((question, index) => {
+            
+                const selected = form.querySelector(
+                    `input[name="question_${index}"]:checked`
+                );
+            
+                submittedAnswers.push(
+                    selected ? selected.value : null
+                );
+            
+            });
+
+
     
             questions.forEach((question, index) => {
     
@@ -158,7 +185,33 @@ function displayQuiz(questions) {
             const percentage = Math.round(
                 (score / questions.length) * 100
             );
-    
+            
+
+            const csrfToken = document.querySelector(
+                '[name=csrfmiddlewaretoken]'
+            ).value;
+            
+            fetch(submitUrl, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": csrfToken
+                },
+                body: JSON.stringify({
+                    topic: quizTopic.value.trim(),
+                    questions: questions,
+                    submitted_answers: submittedAnswers,
+                    score: score
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log("Quiz History:", data.message || data.error);
+            })
+            .catch(error => {
+                console.error("Quiz History Error:", error);
+            });            
+            
             const result = document.createElement("div");
             result.className = "card quiz-result";
     
