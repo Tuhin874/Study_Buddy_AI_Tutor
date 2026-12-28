@@ -177,14 +177,39 @@ function displayQuiz(questions) {
             result.appendChild(scoreText);
             result.appendChild(percentageText);
     
+
             questions.forEach((question, index) => {
-    
+            
+                const selected = form.querySelector(
+                    `input[name="question_${index}"]:checked`
+                );
+            
+                const review = document.createElement("div");
+                review.className = "quiz-answer-review";
+            
+                const status = document.createElement("h4");
+            
+                if (selected && selected.value === question.answer) {
+                    status.textContent = `Question ${index + 1}: Correct ✓`;
+                    status.className = "correct-answer";
+                } else {
+                    status.textContent = `Question ${index + 1}: Incorrect ✗`;
+                    status.className = "incorrect-answer";
+                }
+            
+                const correctText = document.createElement("p");
+                correctText.textContent = `Correct Answer: ${question.answer}`;
+            
                 const explanation = document.createElement("p");
-                explanation.textContent =
-                    `${index + 1}. Correct Answer: ${question.answer}. ${question.explanation}`;
-    
-                result.appendChild(explanation);
+                explanation.textContent = question.explanation;
+            
+                review.appendChild(status);
+                review.appendChild(correctText);
+                review.appendChild(explanation);
+            
+                result.appendChild(review);
             });
+
     
             quizOutput.appendChild(result);
     
