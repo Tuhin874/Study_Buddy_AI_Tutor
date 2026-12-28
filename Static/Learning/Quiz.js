@@ -212,6 +212,18 @@ function displayQuiz(questions) {
 
     
             quizOutput.appendChild(result);
+
+            // RETAKE QUIZ BUTTON
+            const retakeBtn = document.createElement("button");
+            retakeBtn.type = "button";
+            retakeBtn.className = "btn btn-primary";
+            retakeBtn.textContent = "🔄 Retake Quiz";
+            
+            retakeBtn.addEventListener("click", function () {
+                document.getElementById("quizBtn").click();
+            });
+            
+            result.appendChild(retakeBtn);
     
             submitBtn.disabled = true;
             submitBtn.textContent = "Quiz Submitted";
