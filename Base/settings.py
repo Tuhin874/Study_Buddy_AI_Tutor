@@ -30,7 +30,11 @@ DEBUG = os.getenv('DEBUG', 'False') == 'True'
 # DEBUG = True
 # ------------------------------------------
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'study-buddy-ai-tutor-j3dv.onrender.com',
+    'localhost',
+    '127.0.0.1',
+]
 
 
 # Application definition
@@ -137,3 +141,9 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://study-buddy-ai-tutor-j3dv.onrender.com',
+]
