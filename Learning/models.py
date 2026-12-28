@@ -2,6 +2,22 @@ from django.db import models
 
 # Create your models here.
 
+class QuizHistory(models.Model):
+    student_id = models.CharField(max_length=100, db_index=True)
+    topic = models.CharField(max_length=200)
+    total_questions = models.IntegerField()
+    score = models.IntegerField()
+    percentage = models.FloatField()
+    questions = models.JSONField()
+    submitted_answers = models.JSONField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+    
+    def __str__(self):
+        return f"{self.student_id} - {self.topic} - {self.score}/{self.total_questions}"
+
 
 
 # class TutorConversation(models.Model):

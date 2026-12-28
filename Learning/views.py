@@ -5,7 +5,7 @@ from django.views.decorators.http import require_POST
 import json
 
 from .Agents.tutor_agent import ask_tutor
-from .models import StudentExperience
+from .models import StudentExperience , QuizHistory
 
 def Home(request):
     return render(request, 'Learning/Home.html')
@@ -339,5 +339,61 @@ def Generatequiz(request):
 
         return JsonResponse(
             {"error": "Unable to generate quiz. Please try again."},
+            status=500
+        )
+
+
+
+@require_POST
+def Submitquiz(request):
+
+    try:
+        data = json.loads(request.body)
+
+        topic = data.get("topic", "").strip()
+        questions = data.get("questions", [])
+        submitted_answers = data.get("submitted_answers", [])
+        score = int(data.get("score", 0))
+        total_questions = len(questions)
+
+        if not topic or not questions:
+            return JsonResponse(
+                {"error": "Invalid quiz data."},
+                status=400
+            )
+
+        if len(submitted_answers) != total_questions:
+            return JsonResponse(
+                {"error": "Submitted answers do not match questions."},
+                status=400
+            )
+
+        if score < 0 or score > total_questions:
+            return JsonResponse(
+                {"error": "Invalid quiz score."},
+                status=400
+            )
+
+        percentage = (score / total_questions) * 100
+
+        QuizHistory.objects.create(
+            student_id="student_001",
+            topic=topic,
+            total_questions=total_questions,
+            score=score,
+            percentage=percentage,
+            questions=questions,
+            submitted_answers=submitted_answers
+        )
+
+        return JsonResponse({
+            "message": "Quiz history saved successfully!"
+        })
+
+    except Exception as e:
+        print("Quiz History Error:", e)
+
+        return JsonResponse(
+            {"error": "Unable to save quiz history."},
             status=500
         )

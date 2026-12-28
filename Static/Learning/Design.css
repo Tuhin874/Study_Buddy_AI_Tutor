@@ -1707,3 +1707,154 @@ small {
     color: var(--text-secondary);
     line-height: 1.6;
 }
+
+
+
+
+/* =====================================
+   AI QUIZ STYLING
+===================================== */
+
+.quiz-card {
+    padding: 25px;
+    border-radius: 16px;
+}
+
+.quiz-card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.quiz-card p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.quiz-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.quiz-controls label {
+    font-weight: 600;
+}
+
+.quiz-controls input,
+.quiz-controls select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color, #ccc);
+    border-radius: 9px;
+    background: var(--input-bg, transparent);
+    color: inherit;
+    outline: none;
+}
+
+.quiz-controls input:focus,
+.quiz-controls select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.quiz-question {
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 14px;
+}
+
+.quiz-question h4 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.quiz-question label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin: 5px 0;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.quiz-question label:hover {
+    background: rgba(99, 102, 241, 0.10);
+}
+
+.quiz-question input[type="radio"] {
+    accent-color: #6366f1;
+}
+
+.quiz-result {
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 16px;
+}
+
+.quiz-result h3 {
+    margin-bottom: 15px;
+}
+
+.quiz-result h2 {
+    font-size: 36px;
+    color: #6366f1;
+    margin: 10px 0;
+}
+
+.quiz-result p {
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+.quiz-card button,
+.quiz-question button {
+    margin-top: 15px;
+}
+
+.quiz-controls button {
+    align-self: flex-start;
+}
+
+@media (max-width: 600px) {
+    .quiz-card {
+        padding: 16px;
+    }
+
+    .quiz-question {
+        padding: 15px;
+    }
+
+    .quiz-controls button {
+        width: 100%;
+    }
+}
+
+
+
+/* QUIZ ANSWER REVIEW */
+
+.quiz-answer-review {
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+    background: rgba(128, 128, 128, 0.08);
+}
+
+.quiz-answer-review h4 {
+    margin-bottom: 10px;
+}
+
+.correct-answer {
+    color: #16a34a;
+}
+
+.incorrect-answer {
+    color: #dc2626;
+}
+
+.quiz-answer-review p {
+    line-height: 1.6;
+    margin-top: 8px;
+}

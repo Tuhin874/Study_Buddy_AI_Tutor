@@ -12,4 +12,5 @@ urlpatterns = [
     path('experience-memory/', views.Experiencememory, name='Experiencememory'),
     path('quiz/', views.Quiz, name='Quiz'),
     path('generate-quiz/', views.Generatequiz, name='Generatequiz'),
+    path('submit-quiz/', views.Submitquiz, name='Submitquiz'),
 ]
