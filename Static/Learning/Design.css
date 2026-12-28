@@ -1671,3 +1671,39 @@ small {
 
 
 
+
+
+/* =========================================
+   AI ADAPTATION EXPLANATION
+========================================= */
+
+.adaptive-explanation {
+    margin-top: 25px;
+    padding: 24px;
+}
+
+.adaptive-explanation h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.adaptive-explanation .activity-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.adaptive-explanation .activity-item:last-child {
+    border-bottom: none;
+}
+
+.adaptive-explanation .activity-info h4 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.adaptive-explanation .activity-info p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}

@@ -2,6 +2,8 @@ from django.shortcuts import render
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 
+import json
+
 from .Agents.tutor_agent import ask_tutor
 from .models import StudentExperience
 
@@ -247,3 +249,95 @@ def Experiencememory(request):
 
     return render(request, "Learning/Experiencememory.html", context)
 
+
+
+@require_POST
+def Generatequiz(request):
+
+    topic = request.POST.get("topic", "").strip()
+    count = request.POST.get("count", "5").strip()
+    learningLevel = request.POST.get("Llevel", "Beginner").strip()
+    language = request.POST.get("Planguage", "English").strip()
+    learningStyle = request.POST.get("Lstyle", "Conceptual").strip()
+
+
+
+    if not topic:
+        return JsonResponse(
+            {"error": "Please enter a quiz topic."},
+            status=400
+        )
+
+    try:
+        count = int(count)
+        if count not in [5, 10]:
+            raise ValueError
+    except ValueError:
+        return JsonResponse(
+            {"error": "Choose either 5 or 10 questions."},
+            status=400
+        )
+
+    prompt = f"""
+    Create {count} every time random multiple-choice quiz questions about {topic}.
+
+    Return ONLY valid JSON in this exact format:
+    {{
+        "questions": [
+            {{
+                "question": "Question text",
+                "options": ["Option A", "Option B", "Option C", "Option D"],
+                "answer": "Correct option",
+                "explanation": "Explain why this answer is correct."
+            }}
+        ]
+    }}
+
+    Rules:
+    - Include exactly {count} questions.
+    - Each question must have exactly 4 options.
+    - Only one option must be correct.
+    - The answer must exactly match one of the options.
+    - Keep questions educational and accurate.
+    - Do not include Markdown or code fences.
+    """
+
+    try:
+        ai_response = ask_tutor(
+            question=prompt,
+            student_id="student_001",
+            learning_level=learningLevel,
+            language=language,
+            learning_style=learningStyle,
+        )
+
+        if not ai_response:
+            return JsonResponse(
+                {"error": "AI could not generate the quiz."},
+                status=502
+            )
+
+        cleaned_response = ai_response.strip()
+
+        if cleaned_response.startswith("```"):
+            cleaned_response = cleaned_response.split("\n", 1)[1]
+            cleaned_response = cleaned_response.rsplit("```", 1)[0]
+
+        quiz_data = json.loads(cleaned_response)
+
+        questions = quiz_data.get("questions", [])
+
+        if len(questions) != count:
+            raise ValueError("Incorrect number of questions generated.")
+
+        return JsonResponse({
+            "questions": questions
+        })
+
+    except Exception as e:
+        print("Quiz Generation Error:", e)
+
+        return JsonResponse(
+            {"error": "Unable to generate quiz. Please try again."},
+            status=500
+        )

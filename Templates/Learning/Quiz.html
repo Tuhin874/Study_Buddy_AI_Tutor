@@ -1,24 +1,17 @@
-    <!-- =====================================
-         TAB 2: QUIZ
-    ====================================== -->
+{% extends 'Layout/layout.html' %}
+{% load static %}
 
-    <section class="panel" id="panel-quiz">
+{% block title %}Quiz | Study Buddy AI{% endblock %}
 
-        <div class="card">
+{% block content %}
 
-            <h3>Interactive Quiz</h3>
+    {% include 'Partials/Quizcontent.html' %}
 
-            <p>
-                Generate a quick multiple-choice quiz
-                based on your learning preferences.
-            </p>
+{% endblock %}
 
-            <button class="btn btn-primary" id="quizBtn">
-                Generate Quiz
-            </button>
-
-            <div id="quizOutput"></div>
-
-        </div>
-
-    </section>
+{% block extra_js %}
+    <script src="{% static 'Learning/Quiz.js' %}"></script>
+{% endblock %}   
+    
+    
+    

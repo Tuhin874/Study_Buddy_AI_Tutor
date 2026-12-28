@@ -54,6 +54,12 @@
                 <span>Dashboard</span>
             </a>
 
+            <a href="{% url 'Quiz' %}"
+               class="nav-link {% if request.resolver_match.url_name == 'Quiz' %}active{% endif %}">
+                <span>🎯</span>
+                <span>Quiz</span>
+            </a>
+
             <div class="nav-label">Personal Growth</div>
 
             <a href="{% url 'Evaluation' %}" class="nav-link {% if request.resolver_match.url_name == 'Evaluation' %}active{% endif %}">
@@ -103,6 +109,9 @@
 
 
 <script src="{% static 'Learning/Design.js' %}"></script>
+
+
+
 
 <!-- PAGE SPECIFIC JAVASCRIPT -->
 {% block extra_js %}{% endblock %}
